@@ -37,6 +37,9 @@ def timeline(log: str) -> tuple[str, float]:
     if finished:
         total = float(finished.group(1))
     total = total or 1.0
+    if spans:  # the coordinator (first agent seen) works until the swarm finishes
+        first = next(iter(spans))
+        spans[first][1] = total
     rows = []
     for i, (name, (start, end)) in enumerate(spans.items()):
         left, width = 100 * start / total, max(100 * (end - start) / total, 1.5)
