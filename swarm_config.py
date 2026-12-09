@@ -37,12 +37,11 @@ except ImportError:
     }
 
 # Used by run_deal_desk.py only while synthetic-data/demande-voyage.md is missing.
-SAMPLE_REQUEST = """\
-Demande de voyage (exemple provisoire)
-- Voyageurs : 2 adultes, 2 enfants (6 et 9 ans)
-- Depart : Paris, le 18 avril 2027 ; retour le 22 avril 2027 (5 jours)
-- Destination : Barcelone
-- Budget total : 3 000 EUR hors vols
-- Gouts : architecture (Gaudi), plage, musees d'art moderne pour les adultes, activites ludiques pour les enfants
-- Contraintes : un enfant allergique aux fruits a coque, pas de voiture, hotel avec chambre familiale
+SAMPLE_REQUEST = """Travel request (provisional sample)
+- Travellers: 2 adults, 2 children (aged 6 and 9)
+- From: Paris, 18 April 2027; back 22 April 2027 (5 days)
+- Destination: Barcelona
+- Total budget: EUR 3,000 excluding flights
+- Tastes: architecture (Gaudi), beach, modern art museums for the adults, fun activities for the kids
+- Constraints: one child is allergic to tree nuts, no car, hotel with a family room
 """

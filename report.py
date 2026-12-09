@@ -58,7 +58,7 @@ def itinerary() -> str:
 
 def main() -> None:
     rows, total = timeline(read_log())
-    page = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Travel Swarm</title>
+    page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Travel Swarm</title>
 <style>
 body{{font-family:Segoe UI,system-ui,sans-serif;margin:0;background:#f8fafc;color:#0f172a}}
 header{{background:linear-gradient(120deg,#0f172a,#1e3a8a);color:#fff;padding:32px 48px}}
@@ -70,10 +70,10 @@ h2{{margin-top:0}} .row{{display:flex;align-items:center;margin:8px 0}}
 .bar{{position:absolute;top:0;height:26px;border-radius:6px;color:#fff;font-size:12px;line-height:26px;padding-left:8px;box-sizing:border-box}}
 table{{border-collapse:collapse;width:100%}} td,th{{border:1px solid #e2e8f0;padding:6px 10px;text-align:left}} th{{background:#f1f5f9}}
 </style></head><body>
-<header><h1>Travel Swarm</h1><p>1 orchestrateur + 4 spécialistes (logistique, hébergement, visites, restauration) sur Claude Managed Agents · {total:.0f} s</p></header>
+<header><h1>Travel Swarm</h1><p>1 orchestrator + 4 specialists (logistics, lodging, activities, dining) on Claude Managed Agents · {total:.0f} s</p></header>
 <main>
-<section><h2>Les agents au travail</h2>{rows}</section>
-<section><h2>Itinéraire</h2>{itinerary()}</section>
+<section><h2>The swarm at work</h2>{rows}</section>
+<section><h2>Itinerary</h2>{itinerary()}</section>
 </main></body></html>"""
     (OUT / "report.html").write_text(page, encoding="utf-8")
     print(f"Written {OUT / 'report.html'}")

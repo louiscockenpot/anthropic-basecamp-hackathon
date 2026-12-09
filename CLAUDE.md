@@ -18,6 +18,8 @@ ne redemande pas.
 
 - Hackathon Anthropic Partner Basecamp, use case « specialist swarm ». **Fin vers 15:20** (à corriger
   ici si besoin). Pas de brainstorming ni de plan formel : petits pas, faire tourner le plus tôt possible.
+- **Tout ce qui est présenté est en anglais** : prompts, skills, demande de voyage, itinéraire produit,
+  `PITCH.md`, captures. Seul ce CLAUDE.md reste en français.
 - Base : fork de `rosscrooke/specialist-swarm` (scénario « Deal Desk » : réponse à un appel d'offres).
   On le transforme en agent de planification de voyage sur Claude Managed Agents (multi-agent).
 - Pipeline : `setup_environment.py` → `create_specialists.py` → `upload_skills.py` →
