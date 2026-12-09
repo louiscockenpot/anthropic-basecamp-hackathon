@@ -1,12 +1,11 @@
-"""Build outputs/demo.html: a chatbot-style replay of the last real swarm run.
+"""Build outputs/demo.html: one page that replays the last real swarm run.
 
-The Q&A is scripted from synthetic-data/demande-voyage.md, the agent timings come
-from outputs/run.log (a real run, replayed faster), and the final report is shown
-in an iframe.
+1. Chat: the Q&A is scripted from synthetic-data/demande-voyage.md.
+2. Departures board: agent timings from outputs/run.log (a real run, replayed faster).
+3. Report: the real outputs/itinerary.md, rendered by report_b.py on the same page.
 
 Usage:
-    python build_demo.py                     # report = outputs/report.html
-    python build_demo.py my_report.html      # any report page inside outputs/
+    python build_demo.py
 """
 
 import json
@@ -14,11 +13,11 @@ import re
 import sys
 from pathlib import Path
 
-import report as rep
-from report import ANSI, COLOURS, read_log
+import report_b
+from report import ANSI, OUT, read_log
 
 EVENT = re.compile(r"\[\s*([\d.]+)s\]\s+(\+ spawned|> running|-> brief|<- reply|swarm finished)\s*(?:to |from )?(.*)$")
-REPLAY_SECONDS = 14  # how long the agent phase lasts on screen
+REPLAY_SECONDS = 12  # how long the agent phase lasts on screen
 
 QA = [
     {"q": "Hi! I'm your Travel Planner. I coordinate four specialists: logistics, lodging, activities and dining. Who's travelling?",
@@ -34,20 +33,7 @@ QA = [
     {"q": "Anything I must be careful about?",
      "a": "Hugo is allergic to peanuts, Léa doesn't eat raw fish, and dinner by 8 pm at the latest."},
 ]
-# Matches the sample request of swarm_config.py (backup demo from docs/demo-run1)
-QA_SAMPLE = [
-    {"q": "Hi! I'm your Travel Planner. I coordinate four specialists: logistics, lodging, activities and dining. Who's travelling?",
-     "a": "Two adults and our two kids, aged 6 and 9."},
-    {"q": "Lovely. Where from, where to, and when?",
-     "a": "Paris to Barcelona, 18 to 22 April 2027."},
-    {"q": "What's your budget?",
-     "a": "€3,000 for the four of us, not counting the trip there."},
-    {"q": "What do you enjoy?",
-     "a": "Gaudí architecture, the beach, modern art for us, and fun activities for the kids."},
-    {"q": "Anything I must be careful about?",
-     "a": "One child is allergic to tree nuts. No car, and we need a family room."},
-]
-HANDOFF = "Perfect, I have everything. I'm briefing my four specialists <b>in parallel</b> now: each one researches the web with its own skill."
+HANDOFF = "Perfect, I have everything ✈️ Briefing my four specialists <b>in parallel</b> now: each one researches the live web with its own skill. Watch the board below."
 DONE = "Your itinerary is ready ✨ Day by day, with budget, plan B for strikes or rain, and the pitfalls to avoid."
 
 
@@ -76,27 +62,21 @@ def parse_events(log: str) -> tuple[list[dict], list[str], float]:
 
 
 def main() -> None:
-    report_src = sys.argv[1] if len(sys.argv) > 1 else "report.html"
-    sample = len(sys.argv) > 2
-    if sample:  # python build_demo.py report.html docs/demo-run1
-        rep.OUT = Path(sys.argv[2])
     events, agents, total = parse_events(read_log())
+    report, extra = report_b.render()
     data = {
-        "qa": QA_SAMPLE if sample else QA,
+        "mode": "demo",
+        "qa": QA,
         "handoff": HANDOFF,
         "done": DONE,
-        "agents": [{"name": a, "colour": COLOURS[i % len(COLOURS)]} for i, a in enumerate(agents)],
+        "agents": [{"name": a} for a in agents],
         "events": events,
         "total": total,
         "replay_seconds": REPLAY_SECONDS,
-        "report_src": report_src,
+        **extra,
     }
-    template = Path("demo_template.html").read_text(encoding="utf-8")
-    page = template.replace("__DATA__", json.dumps(data, ensure_ascii=False))
-    name = "demo.html"
-    (rep.OUT / name).write_text(page, encoding="utf-8")
-    print(f"Written {rep.OUT / name} ({len(agents)} agents, real run {total:.0f} s, report: {report_src})")
-
+    report_b.write_page(OUT / "demo.html", data, report)
+    print(f"Written {OUT / 'demo.html'} ({len(agents)} agents, real run {total:.0f} s)")
 
 if __name__ == "__main__":
     main()

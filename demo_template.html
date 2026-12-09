@@ -2,127 +2,372 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Travel Swarm - live demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Swarm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #eef2f7; color: #0f172a; }
-  header { background: linear-gradient(120deg, #0f172a, #1e3a8a); color: #fff; padding: 18px 32px; display: flex; align-items: center; gap: 14px; }
-  header .logo { width: 38px; height: 38px; border-radius: 10px; background: #38bdf8; display: grid; place-items: center; font-size: 20px; }
-  header h1 { margin: 0; font-size: 22px; }
-  header p { margin: 2px 0 0; font-size: 13px; opacity: .75; }
-  #chat { max-width: 860px; margin: 0 auto; padding: 24px 24px 120px; }
-  .msg { display: flex; margin: 12px 0; animation: pop .25s ease-out; }
-  .msg.user { justify-content: flex-end; }
-  .bubble { max-width: 70%; padding: 12px 16px; border-radius: 16px; line-height: 1.45; font-size: 15px; box-shadow: 0 1px 2px #0001; }
-  .bot .bubble { background: #fff; border-top-left-radius: 4px; }
-  .user .bubble { background: #2563eb; color: #fff; border-top-right-radius: 4px; }
-  .who { font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 4px; }
-  .typing { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; height: 22px; }
-  .typing span { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; animation: blink 1s infinite; }
-  .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
-  .agents { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 0 4px; }
-  .agent { background: #fff; border-radius: 12px; padding: 12px 14px; border-left: 5px solid var(--c); box-shadow: 0 1px 2px #0001; }
-  .agent .name { font-weight: 600; font-size: 14px; }
-  .agent .status { font-size: 13px; color: #475569; margin-top: 4px; display: flex; align-items: center; gap: 6px; }
-  .spinner { width: 12px; height: 12px; border: 2px solid #cbd5e1; border-top-color: var(--c); border-radius: 50%; animation: spin .8s linear infinite; }
-  .agent.wide { grid-column: span 2; }
-  #report { display: none; max-width: 1100px; margin: 0 auto 40px; padding: 0 24px; animation: pop .4s ease-out; }
-  #report iframe { width: 100%; height: 85vh; border: 0; border-radius: 14px; box-shadow: 0 4px 20px #0002; background: #fff; }
-  #replay { position: fixed; right: 20px; bottom: 20px; border: 0; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; cursor: pointer; opacity: .6; }
-  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  @keyframes blink { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
-  @keyframes spin { to { transform: rotate(360deg); } }
+:root{
+  --bg:#060914;--ink:#eef2ff;--mut:#94a3b8;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);
+  --coral:#ff6b57;--amber:#ffb648;--sky:#38bdf8;--violet:#a78bfa;--teal:#2dd4bf;--green:#34d399;
+  --display:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(1100px 620px at 8% -8%,rgba(255,107,87,.28),transparent 60%),
+             radial-gradient(900px 560px at 95% 5%,rgba(56,189,248,.20),transparent 60%),
+             radial-gradient(900px 700px at 50% 120%,rgba(167,139,250,.16),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;pointer-events:none;
+  background-image:radial-gradient(1px 1px at 23px 41px,#fff9,transparent),radial-gradient(1px 1px at 141px 97px,#fff6,transparent),
+  radial-gradient(1.5px 1.5px at 77px 163px,#fff8,transparent),radial-gradient(1px 1px at 189px 13px,#fff5,transparent);
+  background-size:220px 220px}
+a{color:var(--sky)}
+.mut{color:var(--mut)} .small{font-size:14px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.grad{background:linear-gradient(100deg,var(--coral),var(--amber) 45%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-block;font:600 12px/1 Inter;padding:6px 10px;border-radius:99px;background:rgba(255,182,72,.14);color:var(--amber);border:1px solid rgba(255,182,72,.3)}
+.pill.green{background:rgba(52,211,153,.12);color:var(--green);border-color:rgba(52,211,153,.35)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:14px max(4vw,18px);
+  background:rgba(6,9,20,.6);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font:700 18px var(--display);letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;
+  background:linear-gradient(135deg,var(--coral),var(--amber));box-shadow:0 0 24px rgba(255,107,87,.5)}
+nav .chip{margin-left:auto;font:500 13px Inter;color:var(--mut);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+nav button{font:600 13px Inter;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);padding:7px 14px;border-radius:99px;cursor:pointer}
+
+/* hero + chat */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;min-height:calc(100vh - 62px);padding:40px max(5vw,20px);max-width:1360px;margin:0 auto}
+.hero h1{font:700 clamp(44px,5.6vw,84px)/1.0 var(--display);letter-spacing:-.035em;margin:18px 0 22px}
+.hero .lede{font-size:19px;color:#cbd5e1;max-width:44ch}
+.route{margin-top:38px;display:flex;align-items:center;gap:16px;font:700 22px var(--mono)}
+.route .arc{flex:1;max-width:360px;height:60px;position:relative}
+.route svg{width:100%;height:100%;overflow:visible}
+.route path{fill:none;stroke:rgba(255,255,255,.35);stroke-width:2;stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+.route .plane{position:absolute;font-size:22px;offset-path:path("M0,50 Q180,-30 360,50");animation:fly 5s ease-in-out infinite;offset-rotate:auto 45deg}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@keyframes fly{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+
+.chat{height:min(640px,78vh);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 15px var(--display);background:linear-gradient(135deg,var(--coral),var(--amber))}
+.chat-head b{display:block;font-size:15px} .chat-head small{color:var(--green);font-size:12px}
+.chat-head small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green)}
+.msgs{flex:1;overflow-y:auto;padding:18px 20px;scroll-behavior:smooth;scrollbar-width:none}
+.msg{display:flex;margin:10px 0;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.msg.user{justify-content:flex-end}
+.bubble{max-width:82%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.5}
+.bot .bubble{background:rgba(255,255,255,.07);border:1px solid var(--line);border-top-left-radius:6px}
+.user .bubble{background:linear-gradient(135deg,#ff6b57,#ff8f4a);color:#fff;border-top-right-radius:6px;box-shadow:0 8px 24px rgba(255,107,87,.3)}
+.typing{display:inline-flex;gap:5px;align-items:center;height:20px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#cbd5e1;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.composer{display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.field{flex:1;min-height:44px;padding:11px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:15px;color:var(--ink)}
+.field:empty::before{content:"Type your answer…";color:#64748b}
+.field.on::after{content:"";display:inline-block;width:2px;height:18px;background:var(--amber);margin-left:2px;vertical-align:-3px;animation:blink .8s infinite}
+.send{width:44px;height:44px;border-radius:14px;border:0;display:grid;place-items:center;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--coral),var(--amber));transition:transform .15s}
+.send.hit{transform:scale(.88)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* departures board */
+.board-wrap{display:none;max-width:1240px;margin:0 auto;padding:30px max(4vw,20px) 60px;min-height:100vh;scroll-margin-top:62px}
+.r-hero,.chat{scroll-margin-top:80px}
+.board-wrap h2,.block-head h2{font:700 clamp(30px,3.6vw,48px)/1.05 var(--display);letter-spacing:-.03em;margin:10px 0 8px}
+.board{margin-top:22px;background:#05070d;border:1px solid #1c2233;border-radius:20px;padding:22px 24px;box-shadow:inset 0 0 60px rgba(0,0,0,.6),0 30px 80px rgba(0,0,0,.4)}
+.b-row{display:grid;grid-template-columns:90px 1.2fr 1.6fr 90px 170px;gap:16px;align-items:center;padding:13px 0;border-bottom:1px dashed #1c2233;font:500 15px var(--mono);text-transform:uppercase}
+.b-row.h{color:#64748b;font-size:12px;letter-spacing:.14em;padding-top:0}
+.b-row:last-child{border-bottom:0}
+.flap{display:inline-flex;gap:2px}
+.flap s{text-decoration:none;display:inline-block;min-width:.72em;text-align:center;background:#11151f;border-radius:3px;padding:2px 1px;color:#fde68a;box-shadow:inset 0 -1px 0 #000,inset 0 1px 0 #1f2533}
+.st-flight s{color:var(--amber)} .st-landed s{color:var(--green)} .st-board s{color:var(--sky)}
+.b-agent{display:flex;align-items:center;gap:10px;color:#e2e8f0}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.track{position:relative;margin:26px 6px 4px;height:4px;border-radius:4px;background:#1c2233}
+.track .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;background:linear-gradient(90deg,var(--coral),var(--amber))}
+.track .jet{position:absolute;top:-15px;left:0;font-size:26px;transform:translateX(-50%) rotate(45deg);filter:drop-shadow(0 0 10px rgba(255,182,72,.8))}
+.track-ends{display:flex;justify-content:space-between;font:700 14px var(--mono);color:var(--mut);margin-top:16px}
+.ready{display:none;margin-top:26px;text-align:center;font:700 22px var(--display)}
+
+/* agent colours */
+.a-planner{--a:var(--coral)} .a-logistics{--a:var(--sky)} .a-lodging{--a:var(--violet)} .a-activities{--a:var(--amber)} .a-dining{--a:var(--teal)}
+.dot.a-planner,.dot.a-logistics,.dot.a-lodging,.dot.a-activities,.dot.a-dining{background:var(--a);box-shadow:0 0 10px var(--a)}
+
+/* report */
+#report{display:none;max-width:1240px;margin:0 auto;padding:20px max(4vw,20px) 80px}
+.r-hero{text-align:center;padding:60px 0 20px}
+.dest{font:700 clamp(72px,14vw,210px)/.9 var(--display);letter-spacing:-.05em;margin:18px 0 10px;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff 10%,rgba(255,182,72,.85) 60%,rgba(255,107,87,.7));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 40px rgba(255,107,87,.25))}
+.r-sub{font-size:19px;color:#cbd5e1;margin:0 auto;max-width:60ch}
+.pass{margin:44px auto 0;max-width:1000px;display:grid;grid-template-columns:1fr 210px;text-align:left;border-radius:24px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.pass-main{padding:28px 32px}
+.pass-route{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.pass-route b{display:block;font:700 56px/1 var(--display);letter-spacing:-.02em}
+.pass-route span{display:block;font-size:14px;color:#cbd5e1}
+.pass-route .mut{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mut)}
+.pass-line{height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 8px,transparent 8px 16px);position:relative}
+.pass-line span{position:absolute;left:50%;top:-17px;transform:translateX(-50%);font-size:26px;color:var(--amber);text-shadow:0 0 14px rgba(255,182,72,.7)}
+.pass-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px;padding-top:22px;border-top:1px dashed rgba(255,255,255,.18)}
+.pass-fields .mut{font:600 11px var(--mono);letter-spacing:.16em}
+.pass-fields p{margin:6px 0 0;font-weight:600;font-size:15px}
+.pass-stub{border-left:2px dashed rgba(255,255,255,.2);padding:28px 22px;display:flex;flex-direction:column;gap:6px;background:rgba(255,107,87,.08)}
+.pass-stub .mut{font:600 11px var(--mono);letter-spacing:.16em}
+.pass-stub b{font:700 28px var(--display)} .pass-stub span{font-family:var(--mono)}
+.barcode{margin-top:auto;height:56px;border-radius:4px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 7px,transparent 7px 9px,#fff 9px 10px,transparent 10px 14px);opacity:.75}
+
+.block{margin-top:90px}
+.block-head{margin-bottom:26px}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sum{padding:24px}.sum p{margin:10px 0 0;color:#dbe2ef}
+.idx{font:700 13px var(--mono);color:var(--amber)}
+.map-card{padding:14px}
+#map{height:480px;border-radius:14px;background:#0b1020}
+.leaflet-container{font-family:Inter}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(195deg) brightness(.82) contrast(1.15) saturate(.6)}
+.poi{background:rgba(6,9,20,.88)!important;color:#fff!important;border:1px solid rgba(255,182,72,.45)!important;border-radius:8px!important;font:600 12px Inter!important;box-shadow:0 4px 14px rgba(0,0,0,.5)!important;padding:3px 8px!important}
+.poi::before{display:none}
+.days{display:flex;flex-direction:column;gap:22px;position:relative}
+.days::before{content:"";position:absolute;left:44px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--coral),var(--amber),var(--sky));opacity:.5}
+.day{display:grid;grid-template-columns:90px 1fr;gap:24px;align-items:start}
+.stamp{position:sticky;top:84px;width:90px;padding:12px 0;text-align:center;border-radius:18px;background:linear-gradient(160deg,var(--coral),#ff9a4a);box-shadow:0 12px 30px rgba(255,107,87,.35);z-index:1}
+.stamp span{display:block;font:700 12px var(--mono);letter-spacing:.14em}
+.stamp b{display:block;font:700 40px/1 var(--display)}
+.day-body{padding:24px 26px}
+.day-body h3{font:700 24px/1.2 var(--display);margin:0 0 14px;letter-spacing:-.01em}
+.day-body ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.day-body li{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);font-size:18px}
+.lbl{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.day-body li p{margin:2px 0 0;color:#dbe2ef;font-size:15px}
+.day-body li p::first-letter,.day-body h3::first-letter{text-transform:uppercase}
+.day-budget{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.day-budget b{font:700 20px var(--display);color:var(--amber)} .day-budget span{color:var(--mut);font-size:14px}
+.note{color:var(--mut)}
+.bud-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+.bud-list{padding:22px 24px;display:grid;gap:18px}
+.bud-head{display:flex;justify-content:space-between;gap:14px;font-size:15px}
+.bud-head b{white-space:nowrap} .bud-head small{color:var(--mut);font-weight:500}
+.bud-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.07);margin-top:8px;overflow:hidden}
+.bud-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--teal),var(--sky));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .bud-bar i,.bud-row.in i{width:var(--w)}
+.bud-total{padding:26px;display:grid;gap:16px;position:sticky;top:90px}
+.bud-total span{font:600 11px var(--mono);letter-spacing:.16em;color:var(--mut)}
+.bud-total b{display:block;font:700 40px var(--display)}
+.bud-total p{margin:0;color:var(--green);font-weight:600}
+.dec-grid,.plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.dec,.plan{padding:20px 22px}
+.dec-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.num{font:700 14px var(--mono);color:var(--mut)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:99px;color:var(--a,#fff);border:1px solid var(--a,#fff);background:color-mix(in srgb,var(--a,#fff) 12%,transparent)}
+.dec h4,.plan h4{font:700 17px/1.35 var(--display);margin:12px 0 8px}
+.dec p,.plan p{margin:6px 0 0;color:#cbd5e1;font-size:15px}
+.pit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pit{padding:18px 20px}.pit p{margin:8px 0 0;color:#dbe2ef;font-size:15px}
+.quote{font-style:italic;color:var(--amber)!important}
+.book{padding:10px 14px}
+.chk{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:14px 8px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{display:none}
+.box{width:24px;height:24px;border-radius:8px;border:2px solid #475569;display:grid;place-items:center}
+.chk input:checked+.box{background:var(--green);border-color:var(--green)}
+.chk input:checked+.box::after{content:"✓";color:#06281d;font-weight:800}
+.chk p{margin:0;font-size:15px}.chk small{color:var(--sky)}
+.chk em{font-style:normal;font-size:13px;color:var(--mut);text-align:right;max-width:240px}
+.chk.urgent em{color:var(--coral)}
+.chk.urgent .box{border-color:var(--coral)}
+.flightlog{padding:24px 26px;display:grid;gap:14px}
+.fl-row{display:grid;grid-template-columns:210px 1fr 60px;gap:14px;align-items:center;font-size:14px}
+.fl-name{display:flex;align-items:center;gap:10px;font-weight:600}
+.fl-track{position:relative;height:12px;border-radius:12px;background:rgba(255,255,255,.06)}
+.fl-track i{position:absolute;top:0;bottom:0;border-radius:12px;background:var(--a);box-shadow:0 0 14px var(--a)}
+.fl-t{font-family:var(--mono);color:var(--mut);text-align:right}
+.sources{color:#64748b;font-size:13px;margin-top:18px}
+.prose{padding:22px}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.mode-report .hero,.mode-report .board-wrap{display:none!important}
+.mode-report #report{display:block}
+
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .sum-grid,.dec-grid,.plan-grid,.pit-grid,.bud-wrap{grid-template-columns:1fr}
+  .pass{grid-template-columns:1fr}.pass-stub{border-left:0;border-top:2px dashed rgba(255,255,255,.2)}
+  .pass-fields{grid-template-columns:repeat(2,1fr)}
+  .b-row{grid-template-columns:70px 1fr 120px;font-size:13px}.b-row .hide-s{display:none}
+  .fl-row{grid-template-columns:130px 1fr 50px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">✈</div>
-  <div><h1>Travel Swarm</h1><p>1 orchestrator + 4 specialist agents on Claude Managed Agents</p></div>
-</header>
-<div id="chat"></div>
-<div id="report"><iframe id="frame" title="Itinerary report"></iframe></div>
-<button id="replay" onclick="location.reload()">↻ Replay</button>
+<nav>
+  <div class="brand"><i>✈</i>TRAVEL SWARM</div>
+  <span class="chip">Claude Managed Agents · 1 orchestrator + 4 specialists</span>
+  <button onclick="location.reload()">↻ Replay</button>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">AI travel agency · live demo</span>
+    <h1>One request.<br>Five agents.<br><span class="grad">A whole trip.</span></h1>
+    <p class="lede">An orchestrator interviews the family, briefs four specialist agents in parallel, and turns their research into a day-by-day plan.</p>
+    <div class="route"><span id="oCode">PAR</span><div class="arc"><svg viewBox="0 0 360 60" preserveAspectRatio="none"><path d="M0,50 Q180,-30 360,50"/></svg><span class="plane">✈</span></div><span id="dCode">BCN</span></div>
+  </div>
+  <div class="chat glass">
+    <div class="chat-head"><div class="avatar">TP</div><div><b>Travel Planner</b><small>online · 4 specialists on standby</small></div></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="composer"><div class="field" id="field"></div><button class="send" id="send" aria-label="Send">➤</button></div>
+  </div>
+</section>
+
+<section class="board-wrap" id="boardWrap">
+  <span class="eyebrow">Live · parallel delegation</span>
+  <h2>Departures: <span class="grad">the swarm takes off</span></h2>
+  <p class="mut">Each specialist is a separate Claude agent with its own skill and web search. Replay of a real run, sped up.</p>
+  <div class="board">
+    <div class="b-row h"><span>Flight</span><span>Agent</span><span class="hide-s">Mission</span><span class="hide-s">Time</span><span>Status</span></div>
+    <div id="rows"></div>
+    <div class="track"><div class="fill" id="fill"></div><span class="jet" id="jet">✈</span></div>
+    <div class="track-ends"><span id="oCode2">PAR</span><span id="clock">0 s</span><span id="dCode2">BCN</span></div>
+  </div>
+  <p class="ready" id="ready">✨ Itinerary landed. <span class="grad">Scroll down.</span></p>
+</section>
+
+<main id="report">
+<!--REPORT-->
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DATA = __DATA__;
-const chat = document.getElementById("chat");
+const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const scroll = () => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+const MISSIONS = {planner:"Orchestrate & synthesise", logistics:"Trains, strikes, transfers", lodging:"Family apartment", activities:"Visits & kids' fun", dining:"Allergy-safe tables"};
+const keyOf = n => ["planner","logistics","lodging","activities","dining"].find(k => n.toLowerCase().includes(k)) || "planner";
+["oCode","oCode2"].forEach(i => $(i) && ($(i).textContent = DATA.o_code || "PAR"));
+["dCode","dCode2"].forEach(i => $(i) && ($(i).textContent = DATA.d_code || "BCN"));
 
-function add(role, html) {
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
+const watchReveals = () => document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+/* map */
+let mapDone = false;
+function initMap() {
+  if (mapDone || !$("map") || !DATA.pois || !DATA.pois.length || !window.L) return;
+  mapDone = true;
+  const m = L.map("map", {scrollWheelZoom: false, zoomControl: true});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution: "&copy; OpenStreetMap"}).addTo(m);
+  const g = DATA.pois.map(p => L.circleMarker([p[1], p[2]], {radius: 8, color: "#ffb648", weight: 2, fillColor: "#ff6b57", fillOpacity: .9})
+    .bindTooltip(p[0], {permanent: true, direction: "right", className: "poi", offset: [8, 0]}).addTo(m));
+  m.fitBounds(L.featureGroup(g).getBounds().pad(0.12));
+}
+
+/* chat */
+const msgs = $("msgs");
+function bubble(role, html) {
   const m = document.createElement("div");
   m.className = "msg " + role;
-  m.innerHTML = `<div><div class="who">${role === "bot" ? "Travel Planner" : "Martin family"}</div><div class="bubble">${html}</div></div>`;
-  chat.appendChild(m); scroll();
+  m.innerHTML = `<div class="bubble">${html}</div>`;
+  msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight;
   return m.querySelector(".bubble");
 }
-
 async function botSay(text) {
-  const b = add("bot", '<span class="typing"><span></span><span></span><span></span></span>');
-  await sleep(900 + Math.min(text.length * 12, 1200));
-  b.innerHTML = text; scroll(); await sleep(500);
+  const b = bubble("bot", '<span class="typing"><i></i><i></i><i></i></span>');
+  await sleep(800 + Math.min(text.length * 10, 1100));
+  b.innerHTML = text; msgs.scrollTop = msgs.scrollHeight; await sleep(450);
+}
+async function userSay(text) {
+  const f = $("field"); f.classList.add("on"); f.textContent = "";
+  for (const ch of text) { f.textContent += ch; await sleep(18); }
+  await sleep(250);
+  $("send").classList.add("hit"); await sleep(140); $("send").classList.remove("hit");
+  f.textContent = ""; f.classList.remove("on");
+  bubble("user", text.replace(/</g, "&lt;")); await sleep(350);
 }
 
-async function userType(text) {
-  const b = add("user", "");
-  const chars = [...text];
-  const shown = document.createElement("span");
-  const rest = document.createElement("span");
-  rest.style.opacity = "0";
-  rest.textContent = text;
-  b.append(shown, rest);
-  scroll();
-  for (let i = 1; i <= chars.length; i++) {
-    shown.textContent = chars.slice(0, i).join("");
-    rest.textContent = chars.slice(i).join("");
-    await sleep(22);
+/* departures board */
+function flapHTML(text, width) {
+  return [...text.padEnd(width)].map(c => `<s>${c === " " ? "&nbsp;" : c}</s>`).join("");
+}
+async function flip(el, text, cls) {
+  const W = 11, CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  el.className = "flap " + (cls || "");
+  for (let k = 0; k < 7; k++) {
+    el.innerHTML = flapHTML([...text.padEnd(W)].map((c, i) => (k > 3 && i < k * 2) ? c : CH[Math.random() * CH.length | 0]).join(""), W);
+    await sleep(45);
   }
-  await sleep(450);
+  el.innerHTML = flapHTML(text, W);
 }
-
-async function swarm() {
-  const wrap = document.createElement("div");
-  wrap.className = "agents";
-  const cards = {};
+async function departures() {
+  $("boardWrap").style.display = "block";
+  await sleep(50);
+  $("boardWrap").scrollIntoView({behavior: "smooth", block: "start"});
+  const rows = {};
   DATA.agents.forEach((a, i) => {
-    const el = document.createElement("div");
-    el.className = "agent" + (i === 0 ? " wide" : "");
-    el.style.setProperty("--c", a.colour);
-    el.innerHTML = `<div class="name">${a.name}</div><div class="status"><span class="spinner"></span><span>${i === 0 ? "Briefing the specialists…" : "Waiting for brief…"}</span></div>`;
-    wrap.appendChild(el); cards[a.name] = el;
+    const k = keyOf(a.name);
+    const r = document.createElement("div");
+    r.className = "b-row";
+    r.innerHTML = `<span>TS${101 + i}</span><span class="b-agent"><i class="dot a-${k}"></i>${a.name}</span><span class="hide-s" style="color:#94a3b8">${MISSIONS[k]}</span><span class="hide-s t" style="color:#94a3b8">—</span><span class="flap"></span>`;
+    $("rows").appendChild(r);
+    rows[a.name] = r;
+    flip(r.querySelector(".flap"), "SCHEDULED");
   });
-  const holder = add("bot", "");
-  holder.style.maxWidth = "100%"; holder.style.width = "100%"; holder.style.background = "transparent"; holder.style.boxShadow = "none"; holder.style.padding = "0";
-  holder.appendChild(wrap); scroll();
-
-  const scale = DATA.replay_seconds * 1000 / DATA.total;
-  const t0 = performance.now();
+  await sleep(900);
+  const lead = DATA.agents[0] && DATA.agents[0].name;
+  if (lead) flip(rows[lead].querySelector(".flap"), "BOARDING", "st-board");
+  const scale = DATA.replay_seconds * 1000 / DATA.total, t0 = performance.now();
+  const tick = setInterval(() => {
+    const p = Math.min(1, (performance.now() - t0) / (DATA.replay_seconds * 1000));
+    $("fill").style.width = (p * 100) + "%"; $("jet").style.left = (p * 100) + "%";
+    $("clock").textContent = Math.round(p * DATA.total) + " s";
+  }, 50);
+  if (lead) setTimeout(() => flip(rows[lead].querySelector(".flap"), "IN FLIGHT", "st-flight"), 400);
   for (const ev of DATA.events) {
     const wait = ev.t * scale - (performance.now() - t0);
     if (wait > 0) await sleep(wait);
-    const card = cards[ev.agent]; if (!card) continue;
-    const status = card.querySelector(".status");
-    if (ev.kind === "brief") status.innerHTML = `<span class="spinner"></span><span>Researching… (web search + skill)</span>`;
-    if (ev.kind === "reply") status.innerHTML = `✅ <span>Report sent to the planner after ${Math.round(ev.t - ev.start)} s</span>`;
-    if (ev.kind === "synth") status.innerHTML = `<span class="spinner"></span><span>All 4 reports in. Writing the day-by-day itinerary…</span>`;
+    const r = rows[ev.agent]; if (!r) continue;
+    const fl = r.querySelector(".flap");
+    if (ev.kind === "brief") { flip(fl, "BOARDING", "st-board"); setTimeout(() => flip(fl, "IN FLIGHT", "st-flight"), 700); }
+    if (ev.kind === "reply") { flip(fl, "LANDED", "st-landed"); r.querySelector(".t").textContent = Math.round(ev.t - ev.start) + " s"; }
+    if (ev.kind === "synth") flip(fl, "SYNTHESIS", "st-flight");
   }
-  const end = DATA.replay_seconds * 1000 - (performance.now() - t0);
-  if (end > 0) await sleep(end);
-  cards[DATA.agents[0].name].querySelector(".status").innerHTML = `✅ <span>Itinerary written. Whole swarm run: ${Math.round(DATA.total)} s</span>`;
+  const rest = DATA.replay_seconds * 1000 - (performance.now() - t0);
+  if (rest > 0) await sleep(rest);
+  clearInterval(tick);
+  $("fill").style.width = "100%"; $("jet").style.left = "100%"; $("clock").textContent = Math.round(DATA.total) + " s";
+  if (lead) { await flip(rows[lead].querySelector(".flap"), "LANDED", "st-landed"); rows[lead].querySelector(".t").textContent = Math.round(DATA.total) + " s"; }
+  $("ready").style.display = "block";
+}
+
+function showReport() {
+  $("report").style.display = "block";
+  watchReveals();
+  setTimeout(initMap, 300);
 }
 
 async function main() {
-  await sleep(600);
-  for (const turn of DATA.qa) {
-    await botSay(turn.q);
-    await userType(turn.a);
-  }
+  if (DATA.mode === "report") { document.body.classList.add("mode-report"); showReport(); return; }
+  if (innerWidth < 1000) document.querySelector(".chat").scrollIntoView({behavior: "smooth", block: "start"});
+  await sleep(700);
+  for (const turn of DATA.qa) { await botSay(turn.q); await userSay(turn.a); }
   await botSay(DATA.handoff);
-  await swarm();
-  await botSay(DATA.done);
-  document.getElementById("frame").src = DATA.report_src;
-  document.getElementById("report").style.display = "block";
-  await sleep(300);
-  document.getElementById("report").scrollIntoView({ behavior: "smooth" });
+  await sleep(500);
+  await departures();
+  await sleep(900);
+  showReport();
+  await sleep(200);
+  document.querySelector(".r-hero").scrollIntoView({behavior: "smooth", block: "start"});
 }
 main();
 </script>
