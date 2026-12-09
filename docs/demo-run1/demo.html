@@ -17,7 +17,8 @@
   .bot .bubble { background: #fff; border-top-left-radius: 4px; }
   .user .bubble { background: #2563eb; color: #fff; border-top-right-radius: 4px; }
   .who { font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 4px; }
-  .typing span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: #94a3b8; animation: blink 1s infinite; }
+  .typing { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; height: 22px; }
+  .typing span { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; animation: blink 1s infinite; }
   .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
   .agents { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 0 4px; }
   .agent { background: #fff; border-radius: 12px; padding: 12px 14px; border-left: 5px solid var(--c); box-shadow: 0 1px 2px #0001; }
@@ -62,7 +63,8 @@ async function botSay(text) {
 }
 
 async function userType(text) {
-  const b = add("user", "");
+  const b = add("user", "&#8203;");
+  b.textContent = "";
   for (const ch of text) { b.textContent += ch; await sleep(22); }
   scroll(); await sleep(450);
 }
