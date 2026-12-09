@@ -33,7 +33,7 @@ try:
         return _md.markdown(text, extensions=["tables", "fenced_code"])
 except ImportError:
     def render(text: str) -> str:
-        return "<pre>" + html.escape(text) + "</pre>"
+        return '<div style="white-space: pre-wrap">' + html.escape(text) + "</div>"
 
 ROOT = Path(__file__).parent
 PAGE = ROOT / "live_chat.html"
@@ -86,9 +86,19 @@ def real_turn(session_id, text):
     yield {"type": "done"}
 
 
+GO_WORDS = ("go", "plan", "launch", "yes")
+
+
 def mock_turn(session_id, text):
     yield {"type": "session", "id": session_id or "mock-session"}
     time.sleep(1)
+    if len(text) < 400 and not any(w in text.lower().split() for w in GO_WORDS):
+        yield {"type": "message", "html": render(
+            "(Mock answer, no agent called.) Happy to help! Who is travelling (number and ages), "
+            "and where would you like to go? Say \"go\" when you want me to launch the specialists."
+        )}
+        yield {"type": "done"}
+        return
     yield {"type": "message", "html": render("Got it. I'm briefing my four specialists **in parallel**.")}
     for name in SPECIALISTS:
         yield {"type": "spawned", "agent": name}
@@ -111,6 +121,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             self._send(200, "text/html; charset=utf-8", PAGE.read_bytes())
+        elif self.path == "/mode":
+            self._send(200, "application/json", json.dumps({"mock": MOCK}).encode())
         elif self.path == "/sample":
             self._send(200, "text/plain; charset=utf-8", REQUEST.read_bytes() if REQUEST.exists() else b"")
         else:

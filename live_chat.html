@@ -11,6 +11,7 @@
   header h1 { margin: 0; font-size: 22px; }
   header p { margin: 2px 0 0; font-size: 13px; opacity: .75; }
   header .live { margin-left: auto; font-size: 12px; background: #16a34a; padding: 4px 10px; border-radius: 99px; }
+  header .live.mock { background: #dc2626; }
   #chat { max-width: 960px; margin: 0 auto; padding: 24px 24px 170px; }
   .msg { display: flex; margin: 12px 0; animation: pop .25s ease-out; }
   .msg.user { justify-content: flex-end; }
@@ -48,7 +49,7 @@
 <header>
   <div class="logo">✈</div>
   <div><h1>Travel Swarm</h1><p>1 orchestrator + 4 specialist agents on Claude Managed Agents</p></div>
-  <span class="live">● live</span>
+  <span class="live" id="mode">● live</span>
 </header>
 <div id="chat"></div>
 <div id="bar"><div class="inner">
@@ -140,6 +141,7 @@ sendBtn.onclick = send;
 input.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) send(); });
 sampleBtn.onclick = async () => { input.value = await (await fetch("/sample")).text(); input.focus(); };
 bot();
+fetch("/mode").then(r => r.json()).then(m => { if (m.mock) { const el = document.getElementById("mode"); el.textContent = "MOCK: scripted answers, no agent called"; el.classList.add("mock"); } });
 </script>
 </body>
 </html>
