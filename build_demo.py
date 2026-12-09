@@ -14,7 +14,8 @@ import re
 import sys
 from pathlib import Path
 
-from report import ANSI, COLOURS, OUT, read_log
+import report as rep
+from report import ANSI, COLOURS, read_log
 
 EVENT = re.compile(r"\[\s*([\d.]+)s\]\s+(\+ spawned|> running|-> brief|<- reply|swarm finished)\s*(?:to |from )?(.*)$")
 REPLAY_SECONDS = 14  # how long the agent phase lasts on screen
@@ -32,6 +33,19 @@ QA = [
      "a": "Claire: Gaudí and Picasso. Julien: football and markets. Léa: animals and the sea. Hugo: Lego and anything that moves. And some Christmas atmosphere!"},
     {"q": "Anything I must be careful about?",
      "a": "Hugo is allergic to peanuts, Léa doesn't eat raw fish, and dinner by 8 pm at the latest."},
+]
+# Matches the sample request of swarm_config.py (backup demo from docs/demo-run1)
+QA_SAMPLE = [
+    {"q": "Hi! I'm your Travel Planner. I coordinate four specialists: logistics, lodging, activities and dining. Who's travelling?",
+     "a": "Two adults and our two kids, aged 6 and 9."},
+    {"q": "Lovely. Where from, where to, and when?",
+     "a": "Paris to Barcelona, 18 to 22 April 2027."},
+    {"q": "What's your budget?",
+     "a": "€3,000 for the four of us, not counting the trip there."},
+    {"q": "What do you enjoy?",
+     "a": "Gaudí architecture, the beach, modern art for us, and fun activities for the kids."},
+    {"q": "Anything I must be careful about?",
+     "a": "One child is allergic to tree nuts. No car, and we need a family room."},
 ]
 HANDOFF = "Perfect, I have everything. I'm briefing my four specialists <b>in parallel</b> now: each one researches the web with its own skill."
 DONE = "Your itinerary is ready ✨ Day by day, with budget, plan B for strikes or rain, and the pitfalls to avoid."
@@ -63,9 +77,12 @@ def parse_events(log: str) -> tuple[list[dict], list[str], float]:
 
 def main() -> None:
     report_src = sys.argv[1] if len(sys.argv) > 1 else "report.html"
+    sample = len(sys.argv) > 2
+    if sample:  # python build_demo.py report.html docs/demo-run1
+        rep.OUT = Path(sys.argv[2])
     events, agents, total = parse_events(read_log())
     data = {
-        "qa": QA,
+        "qa": QA_SAMPLE if sample else QA,
         "handoff": HANDOFF,
         "done": DONE,
         "agents": [{"name": a, "colour": COLOURS[i % len(COLOURS)]} for i, a in enumerate(agents)],
@@ -76,8 +93,8 @@ def main() -> None:
     }
     template = Path("demo_template.html").read_text(encoding="utf-8")
     page = template.replace("__DATA__", json.dumps(data, ensure_ascii=False))
-    (OUT / "demo.html").write_text(page, encoding="utf-8")
-    print(f"Written {OUT / 'demo.html'} ({len(agents)} agents, real run {total:.0f} s, report: {report_src})")
+    (rep.OUT / "demo.html").write_text(page, encoding="utf-8")
+    print(f"Written {rep.OUT / 'demo.html'} ({len(agents)} agents, real run {total:.0f} s, report: {report_src})")
 
 
 if __name__ == "__main__":
