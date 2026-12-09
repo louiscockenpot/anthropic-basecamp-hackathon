@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Barcelona by train: Martin family, Sat 19 to Wed 23 December 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf7f1;--ink:#18171b;--mut:#5f5a52;--card:#fff;--edge:#e5ddcf;--soft:#f2ece1;--red:#c8102e}
@@ -35,6 +36,7 @@ footer{color:var(--mut);font-size:14px}
 .card blockquote{border-left:4px solid var(--red)}
 .card ul{padding-left:20px}
 .sw{margin:0 auto;max-width:1100px}
+.lbl{font:600 12px Figtree,sans-serif;background:#fff;border:0;box-shadow:0 1px 4px #0003}
 .kick{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
 </style></head><body>
 <header class="band top"><div class="wrap">
@@ -43,7 +45,7 @@ footer{color:var(--mut);font-size:14px}
 <div class="lede"><p>Travellers: Claire (41), Julien (43), Léa (9), Hugo (6, peanut allergy, maximum 2 hours of walking per half-day). Budget: EUR 3,500 all-inclusive. Prepared on 9 December 2026. <strong>Nothing has been booked.</strong> These are recommendations, and each item says where to book it. Any price or time marked <em>(est.)</em> has not been checked on a live booking page.</p>
 <hr /></div>
 </div></header>
-<main class="band" style="padding-top:8px"><div class="wrap grid"><section class="card"><h2>1. Summary</h2>
+<main class="band" style="padding-top:8px"><div class="wrap grid"><section class="card"><h2>Map of the trip</h2><div id="map" style="height:430px;border-radius:10px"></div><p style="color:var(--mut);font-size:14px">13 places mentioned in the itinerary.</p></section><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>const P=[["Sagrada Família", 41.4036, 2.1744], ["Park Güell", 41.4145, 2.1527], ["Casa Batlló", 41.3917, 2.165], ["La Pedrera (Casa Milà)", 41.3954, 2.162], ["Picasso Museum", 41.3852, 2.181], ["Fundació Joan Miró", 41.3685, 2.1599], ["La Boqueria", 41.3817, 2.1716], ["Barceloneta beach", 41.3784, 2.1925], ["Aquarium", 41.3769, 2.1838], ["CosmoCaixa", 41.4133, 2.1316], ["Montjuïc cable car", 41.3717, 2.1665], ["Barcelona Sants station", 41.3792, 2.14], ["Fira de Santa Llúcia (Christmas market)", 41.3839, 2.1765]];const m=L.map('map',{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap'}).addTo(m);const g=P.map(p=>L.circleMarker([p[1],p[2]],{radius:9,color:'#c8102e',fillColor:'#c8102e',fillOpacity:.8}).bindTooltip(p[0],{permanent:true,direction:'right',className:'lbl'}).addTo(m));m.fitBounds(L.featureGroup(g).getBounds().pad(0.15));</script><section class="card"><h2>1. Summary</h2>
 <ul>
 <li><strong>Direct TGV both ways</strong>, with no plane and no change. You leave Gare de Lyon at 07:42 on Saturday 19th and are back at Gare de Lyon at 16:12 on Wednesday 23rd, in good time for Christmas Eve. The apartment has 2 bedrooms, a kitchen and a washing machine, in the Eixample, a few minutes from an L5 metro station (the line that runs direct to Sants station).</li>
 <li><strong>One major visit a day:</strong> Picasso Museum (Sat), Sagrada Família (Sun), Aquarium with an afternoon at Barceloneta beach (Mon), Barça Immersive Tour and the Montjuïc cable car (Tue). Christmas markets and lights on Saturday and Sunday. Dinner always starts between 19:00 and 19:30. The parents' treat dinner is at Glug on Sunday.</li>
