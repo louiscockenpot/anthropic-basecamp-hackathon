@@ -47,6 +47,19 @@ QA_SAMPLE = [
     {"q": "Anything I must be careful about?",
      "a": "One child is allergic to tree nuts. No car, and we need a family room."},
 ]
+# Matches B's London report template (docs/demo-run1/london-3-days.html)
+QA_LONDON = [
+    {"q": "Hi! I'm your Travel Planner. I coordinate four specialists: logistics, lodging, activities and dining. Who's travelling?",
+     "a": "The three of us: our son is 14 and mad about Harry Potter, and we parents love modern art and the royal family."},
+    {"q": "Lovely. Where to, and when?",
+     "a": "London, Thursday 18 to Saturday 20 February 2027."},
+    {"q": "Any must-dos?",
+     "a": "The Harry Potter studios for him, the Crown Jewels and Tate Modern for us."},
+    {"q": "What's your budget?",
+     "a": "Around £2,000 for the three of us, hotel included."},
+    {"q": "Anything I must be careful about?",
+     "a": "We hate queues, and no crossing town again in the evening: dinner near the last stop."},
+]
 HANDOFF = "Perfect, I have everything. I'm briefing my four specialists <b>in parallel</b> now: each one researches the web with its own skill."
 DONE = "Your itinerary is ready ✨ Day by day, with budget, plan B for strikes or rain, and the pitfalls to avoid."
 
@@ -82,7 +95,7 @@ def main() -> None:
         rep.OUT = Path(sys.argv[2])
     events, agents, total = parse_events(read_log())
     data = {
-        "qa": QA_SAMPLE if sample else QA,
+        "qa": QA_LONDON if "london" in report_src else (QA_SAMPLE if sample else QA),
         "handoff": HANDOFF,
         "done": DONE,
         "agents": [{"name": a, "colour": COLOURS[i % len(COLOURS)]} for i, a in enumerate(agents)],
@@ -93,8 +106,9 @@ def main() -> None:
     }
     template = Path("demo_template.html").read_text(encoding="utf-8")
     page = template.replace("__DATA__", json.dumps(data, ensure_ascii=False))
-    (rep.OUT / "demo.html").write_text(page, encoding="utf-8")
-    print(f"Written {rep.OUT / 'demo.html'} ({len(agents)} agents, real run {total:.0f} s, report: {report_src})")
+    name = "demo-london.html" if "london" in report_src else "demo.html"
+    (rep.OUT / name).write_text(page, encoding="utf-8")
+    print(f"Written {rep.OUT / name} ({len(agents)} agents, real run {total:.0f} s, report: {report_src})")
 
 
 if __name__ == "__main__":

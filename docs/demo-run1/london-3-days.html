@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London family trip plan</title>
+<meta name="claude:search" content="A three-day London itinerary app for a family of three: a teenager who loves Harry Potter and two parents who love modern art and the royal family. Day tabs show each day as a line of stops with times, travel between stops and local tips; side panels hold open choices, a budget that updates, a booking checklist and a log of how the planning agents decided. A travel planner or trip itinerary on an ivory page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a family trip planner, warm and practical
+   IDEA a pocket route card: each day is one line of stops, like a transit strip map
+   PICTURE the selected day drawn as a vertical line of coloured stops with large hanging times
+   COLOUR ivory ground, ink, bus red accent; ochre, cobalt and purple code the three interests
+   TYPE Figtree 800 + Figtree
+   LAYOUT laptop: modest title band, day tabs and route left, choices, fairness and budget right; phone: title, tabs, route, panels */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f1,#15140f);--ink:light-dark(#18171b,#f3efe7);--mut:light-dark(#5f5a52,#aca596);--card:light-dark(#ffffff,#1f1d18);--edge:light-dark(#e5ddcf,#38332a);--soft:light-dark(#f2ece1,#24211b);--red:light-dark(#c8102e,#ff5a66);--wiz:light-dark(#8f5c00,#f2b544);--art:light-dark(#1f49c7,#8ea8ff);--roy:light-dark(#6b2fa0,#c49cf2);--all:light-dark(#77716a,#9d968a);--t4:light-dark(#cfc5b3,#5a5246)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{border-top:8px solid var(--red);padding-bottom:12px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;max-width:23ch}
+.lede{margin-top:12px;font-size:17px;color:var(--mut);max-width:60ch}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.who button{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--c);background:transparent;font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.who button i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.who button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.who button[aria-pressed=true] i{background:var(--bg)}
+.who small{align-self:center;color:var(--mut);font-size:14px}
+.kf{display:grid;grid-template-columns:repeat(3,auto);gap:4px 28px;margin:0}
+.kf div{display:flex;flex-direction:column-reverse}
+.kf dt{font-size:14px;color:var(--mut)}
+.kf dd{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+[data-g=wiz]{--c:var(--wiz)}
+[data-g=art]{--c:var(--art)}
+[data-g=roy]{--c:var(--roy)}
+[data-g=all]{--c:var(--all)}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:32px;align-items:start}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tabs button{text-align:left;min-height:44px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--edge);background:var(--card);cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.tabs button[aria-selected=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.tabs .td{font-size:14px;color:var(--mut);font-weight:600}
+.tabs .tt{font-weight:800;font-size:17px;line-height:1.2}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dayhd{margin:26px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.dayhd h2{font-size:clamp(24px,2.6vw,30px);font-weight:800}
+.dayhd p{color:var(--mut)}
+.route{list-style:none;margin:0;padding:0}
+.st,.mv{display:grid;grid-template-columns:72px 28px minmax(0,1fr);column-gap:12px;transition:opacity .2s}
+.tm{font-weight:800;font-size:22px;line-height:1;text-align:right;padding-top:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rl{position:relative}
+.rl::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:4px;background:var(--ink)}
+.route>li:first-child .rl::before{top:20px}
+.route>li:last-child .rl::before{bottom:auto;height:22px}
+.st .rl i{position:absolute;left:2px;top:16px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--c)}
+.mv .rl::before{background:none;width:0;border-left:4px dotted var(--ink)}
+.st .bd{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;margin:6px 0;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.st h3{font-size:19px;font-weight:800}
+.tag{font-size:13px;font-weight:600;color:var(--c);border:1.5px solid var(--c);border-radius:99px;padding:1px 9px;white-space:nowrap}
+.tip{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:15px}
+.tip b{font-weight:800}
+.bkf{font-size:14px;font-weight:600;color:var(--red)}
+.bkf.ok{color:var(--mut)}
+.mv .bd{color:var(--mut);font-size:15px;padding:10px 0}
+.route[data-f=wiz] .st:not([data-g=wiz]),.route[data-f=art] .st:not([data-g=art]),.route[data-f=roy] .st:not([data-g=roy]){opacity:.32}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:18px}
+.card h2{font-size:21px;font-weight:800}
+.card>p{color:var(--mut);font-size:15px;margin-top:4px}
+.q{margin-top:14px}
+.q h3{font-size:15px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;border:1.5px solid var(--edge);border-radius:10px;background:transparent;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 10px}
+.opt::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);margin-top:3px;grid-row:span 2}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.opt[aria-pressed=true]::before{border:5px solid var(--ink)}
+.opt b{font-weight:800}
+.opt small{color:var(--mut);font-size:14px}
+.opt em{font-style:normal;color:var(--red);font-weight:600;margin-right:6px}
+.bal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;margin-top:14px;font-size:15px}
+.bar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.bar span{display:block;height:100%;background:var(--c);transition:width .3s}
+.bal .v{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.bal .lg{grid-column:2/4;color:var(--mut);font-size:14px;margin-top:-6px}
+.tot{margin-top:8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tot b{font-size:clamp(32px,3.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums}
+.tot small{color:var(--mut)}
+.sb{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:10px 0 12px}
+.sb span{height:100%;transition:width .3s}
+table{border-collapse:collapse;width:100%}
+.bt td{padding:5px 0;border-top:1px solid var(--edge);font-size:15px}
+.bt td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bt i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.bt .free td{color:var(--mut)}
+.bk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.bk label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;min-height:44px;padding:6px 0;cursor:pointer}
+.bk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
+.bk b{display:block}
+.bk small{color:var(--mut);font-size:14px}
+.bk input:checked+span b{text-decoration:line-through;color:var(--mut)}
+.soft{background:var(--soft)}
+.soft h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-bottom:6px}
+.soft>.wrap>p{color:var(--mut);margin-bottom:16px}
+.log th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:8px 12px 8px 0;border-bottom:1.5px solid var(--ink)}
+.log td{padding:10px 12px 10px 0;border-bottom:1px solid var(--edge);vertical-align:top}
+.log td:first-child{font-weight:800;white-space:nowrap}
+.log td:nth-child(2){font-weight:600}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.hd{grid-template-columns:1fr}}
+@media(max-width:600px){.tabs{grid-template-columns:1fr}.tabs button{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.dots{margin-top:0;margin-left:auto}.st,.mv{grid-template-columns:50px 24px minmax(0,1fr);column-gap:8px}.tm{font-size:17px}.rl::before{left:10px}.st .rl i{left:0;width:24px;height:24px}.kf{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px}.kf dd{font-size:22px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:block;border:0;padding:2px 0}.log td:first-child{color:var(--red)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap hd">
+  <div>
+    <h1>London in three days: wizards, modern art and the Crown</h1>
+    <p class="lede">A plan for a family of three, Thursday 18 to Saturday 20 February 2027, put together by the agent swarm. Tap a person to see their stops.</p>
+    <div class="who" id="who"></div>
+  </div>
+  <dl class="kf">
+    <div><dt>Estimated budget</dt><dd id="kTot"></dd></div>
+    <div><dt>Stops</dt><dd id="kStops"></dd></div>
+    <div><dt>Waiting for you</dt><dd id="kCh"></dd></div>
+  </dl>
+</div></header>
+
+<main class="band" style="padding-top:20px"><div class="wrap grid">
+  <section aria-label="Daily plan">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="dayhd" id="dayhd"></div>
+    <ol class="route" id="route"></ol>
+  </section>
+  <aside class="side">
+    <section class="card">
+      <h2>Two choices for you</h2>
+      <p>The teen and parent advocates disagreed here, so the orchestrator is asking you. The agents' pick is preselected.</p>
+      <div id="chs"></div>
+    </section>
+    <section class="card">
+      <h2>Is it fair to everyone?</h2>
+      <p>Hours spent on each person's interests. Shared meals and travel are left out.</p>
+      <div class="bal" id="bal"></div>
+    </section>
+    <section class="card">
+      <h2>Budget</h2>
+      <div class="tot"><b id="bTot"></b><small>for three, estimated</small></div>
+      <div class="sb" id="bBar"></div>
+      <table class="bt"><tbody id="bTab"></tbody></table>
+    </section>
+    <section class="card">
+      <h2>Book ahead</h2>
+      <p>Tick each one once it is booked. Saved in this browser.</p>
+      <ul class="bk" id="bk"></ul>
+    </section>
+    <section class="card">
+      <h2>Where you sleep</h2>
+      <p style="color:var(--ink);font-size:16px">A family room around King's Cross or Bloomsbury, about £200 to £260 a night. Platform 9¾ is five minutes away, Euston (for the Studio Tour train) ten minutes on foot, and the Circle line runs straight to the Tower, Westminster and Kensington.</p>
+    </section>
+  </aside>
+</div></main>
+
+<section class="band soft"><div class="wrap">
+  <h2>How the agents decided</h2>
+  <p>The orchestrator's decision log: who proposed what, and why it made the plan.</p>
+  <table class="log stack">
+    <thead><tr><th>Agent</th><th>Decision</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Logistics</td><td>Studio Tour on Saturday, 10:00 slot</td><td>Fast train from Euston plus the shuttle bus: about 50 minutes door to door from the hotel.</td></tr>
+      <tr><td>Accommodation</td><td>Base in King's Cross</td><td>Five minutes from Platform 9¾, ten from Euston, and on the Circle line for the Tower, Westminster and Kensington.</td></tr>
+      <tr><td>Local expert</td><td>Buckingham Palace State Rooms left out</td><td>They only open to visitors in summer. The Changing of the Guard and Westminster Abbey replace them.</td></tr>
+      <tr><td>Local expert</td><td>Westminster Abbey on Friday</td><td>It is closed to sightseers on Sundays.</td></tr>
+      <tr><td>Children advocate</td><td>Both Harry Potter must-dos kept</td><td>The Studio Tour is fixed. The play is offered as a choice because of its length and price.</td></tr>
+      <tr><td>Adult advocate</td><td>A parents' stop every day</td><td>Tower and Tate Modern on Thursday, the Abbey and Tate Britain on Friday, Kensington Palace or Saatchi on Saturday.</td></tr>
+      <tr><td>Dining</td><td>Dinner next to each evening's last stop</td><td>No backtracking: Dishoom by the hotel, Chinatown by the theatre, Coal Drops Yard on the last night.</td></tr>
+      <tr><td>Orchestrator</td><td>Two questions for you</td><td>Friday evening and Saturday afternoon had no option that suited everyone.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<footer class="band"><div class="wrap">Sample plan generated for a hackathon demo. Prices are rough estimates at about 2025 levels, and opening days and times change: check official sites before booking.</div></footer>
+
+<script>
+{
+const TG={wiz:"Wizarding",art:"Modern art",roy:"Royal",all:"Everyone"};
+const WHO=[["wiz","Teen, 14: Harry Potter"],["art","Parents: modern art"],["roy","Parents: royal family"]];
+const D=[
+ {d:"Thu 18 Feb",h:"Wizards meet the City",a:"King's Cross, the Tower, Bankside",s:[
+  {t:"09:00",l:.75,n:"Platform 9¾, King's Cross",g:"wiz",w:"The luggage trolley vanishing into the wall, and the Harry Potter shop next to it.",tip:"Queues build after 10:00. The staff photo is optional to buy; your own photo is free.",x:"Circle line, about 20 min, to Tower Hill"},
+  {t:"10:30",l:2.5,n:"Tower of London",g:"roy",w:"The Crown Jewels, including the crowns used at coronations, and a tour with a Yeoman Warder.",tip:"Go straight to the Jewel House: its queue is shortest in the first hour.",b:"tower",x:"Walk, about 12 min"},
+  {t:"13:15",l:1,n:"Lunch in Leadenhall Market",g:"wiz",w:"The Victorian covered market used for Diagon Alley scenes in the first film. Lunch at The Lamb Tavern.",x:"Walk, about 20 min, past St Paul's"},
+  {t:"14:45",l:.5,n:"Millennium Bridge",g:"wiz",w:"The bridge the Death Eaters destroy at the start of Half-Blood Prince, with St Paul's behind you.",x:"Straight off the bridge into the gallery"},
+  {t:"15:15",l:2.5,n:"Tate Modern",g:"art",w:"Free collection with Rothko, Warhol and Louise Bourgeois, plus the Turbine Hall commission.",tip:"Level 10 of the Blavatnik Building has a free viewing terrace over the Thames.",x:"Tube, about 25 min, back to King's Cross"},
+  {t:"18:45",l:1.5,n:"Dinner at Dishoom King's Cross",g:"all",w:"Bombay-style café in a converted railway goods shed, five minutes from the hotel.",tip:"Very popular: book a table or expect a queue.",b:"dishoom"}]},
+ {d:"Fri 19 Feb",h:"Royal London, wizard night",a:"Westminster, Pimlico, the West End",s:[
+  {t:"10:15",l:1.25,n:"Changing of the Guard",g:"roy",w:"The 11:00 ceremony at Buckingham Palace with the King's Guard and the band. Arrive early for a spot.",tip:"Outside summer it runs on set days only and is cancelled in very wet weather: check the schedule the day before. The Victoria Memorial steps give the best view.",x:"Walk, about 5 min, into St James's Park"},
+  {t:"12:00",l:1,n:"Lunch at Inn The Park",g:"all",w:"Café-restaurant by the lake in St James's Park; look out for the pelicans.",x:"Walk, about 12 min"},
+  {t:"13:30",l:1.75,n:"Westminster Abbey",g:"roy",w:"The coronation church since 1066 and the venue of royal weddings.",tip:"Closed to sightseers on Sundays, which is why it is on Friday.",b:"abbey",x:"Walk, about 15 min, along the river"},
+  {t:"15:45",l:1.5,n:"Tate Britain",g:"art",w:"Free. British art from Turner to Hockney and Francis Bacon, at the Tate gallery behind the Turner Prize.",x:"Tube, about 20 min, to Leicester Square"},
+  {t:"17:30",l:1,n:"Dinner in Chinatown",g:"all",w:"A quick pre-theatre dinner a few minutes from the Palace Theatre.",tip:"Skip the pricier chain restaurants on Leicester Square itself.",x:"Walk, 2 to 10 min, to the evening plan"},
+  {t:"19:00",l:3.5,n:"Harry Potter and the Cursed Child",g:"wiz",w:"The stage sequel at the Palace Theatre, set 19 years after the books. About 3 h 35 min with an interval.",b:"cc",c:"fri:a"},
+  {t:"18:45",l:1.5,n:"Covent Garden, then an early night",g:"all",w:"Street performers and the market halls, then back at the hotel by 21:00.",c:"fri:b"}]},
+ {d:"Sat 20 Feb",h:"Studio day, then Kensington",a:"Leavesden, then Kensington or Chelsea",s:[
+  {t:"08:40",l:0,n:"Train from Euston",g:"all",w:"About 20 min on a fast train to Watford Junction.",x:"Studio Tour shuttle bus, about 15 min"},
+  {t:"10:00",l:4,n:"Warner Bros. Studio Tour London",g:"wiz",w:"The real sets and props: the Great Hall, Diagon Alley and the giant Hogwarts model. Butterbeer at the Backlot Café.",tip:"Mid-February is half-term for many English schools: timed tickets sell out weeks ahead. Allow 3.5 to 4 hours.",b:"wb",x:"Shuttle and train back to Euston, about 50 min"},
+  {t:"15:30",l:1.5,n:"Kensington Palace",g:"roy",w:"Queen Victoria's birthplace, with the King's State Apartments and the royal dress collection.",tip:"Winter opening days and hours are shorter: check before you go.",b:"kp",c:"sat:a",x:"Circle line, about 25 min, to King's Cross"},
+  {t:"15:30",l:1.75,n:"Saatchi Gallery",g:"art",w:"Contemporary art in Chelsea, with several free exhibitions and the King's Road outside.",c:"sat:b",x:"Circle line, about 30 min, to King's Cross"},
+  {t:"18:30",l:1.5,n:"Farewell dinner at Coal Drops Yard",g:"all",w:"Restaurants in restored Victorian coal sheds behind King's Cross, close to the hotel."}]}];
+const C=[
+ {id:"fri",q:"Friday evening",o:[["a","Harry Potter and the Cursed Child","The teen's must-do. About £180 for three, ends around 22:35."],["b","Covent Garden, then an early night","Free, and everyone is rested for Saturday's 08:40 train."]]},
+ {id:"sat",q:"Saturday afternoon",o:[["a","Kensington Palace","Royal. About £63 for three."],["b","Saatchi Gallery","Modern art. Several free exhibitions."]]}];
+const BK={wb:["Studio Tour, Saturday 10:00","Sells out weeks ahead in half-term"],cc:["Cursed Child, Friday 19:00","Three seats together; prices vary a lot"],tower:["Tower of London, Thursday","Online tickets skip the ticket queue"],abbey:["Westminster Abbey, Friday","Timed entry online"],kp:["Kensington Palace, Saturday","Check winter opening days first"],dishoom:["Dishoom, Thursday 18:45","Table for three"]};
+const CAT={Hotel:"var(--ink)",Tickets:"var(--red)",Food:"var(--all)",Transport:"var(--t4)"};
+const BUD=[
+ ["Hotel","Hotel, 3 nights, family room",690],
+ ["Food","Meals, about £140 a day",420],
+ ["Tickets","Warner Bros. Studio Tour",155],
+ ["Tickets","Tower of London",87],
+ ["Tickets","Westminster Abbey",73],
+ ["Tickets","Cursed Child, 3 seats",180,"fri:a"],
+ ["Tickets","Kensington Palace",63,"sat:a"],
+ ["Transport","Tube and buses, 3 days",67],
+ ["Transport","Trains and shuttle to the studios",45]];
+const FREE="Free: Platform 9¾, Tate Modern, Tate Britain"+" and the Saatchi Gallery's free shows";
+
+let S={day:1,fri:"a",sat:"a",ok:{},bk:{},f:null};
+try{const v=JSON.parse(localStorage.getItem("ldn-plan-v1")||"null");if(v){S.fri=v.fri||"a";S.sat=v.sat||"a";S.ok=v.ok||{};S.bk=v.bk||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem("ldn-plan-v1",JSON.stringify({fri:S.fri,sat:S.sat,ok:S.ok,bk:S.bk}))}catch(e){}};
+const on=c=>!c||S[c.split(":")[0]]===c.split(":")[1];
+const stops=d=>D[d-1].s.filter(s=>on(s.c));
+const all=()=>[1,2,3].flatMap(stops);
+const gbp=n=>"£"+n.toLocaleString("en-GB");
+const hrs=h=>(Math.round(h*10)/10)+" h";
+const $=id=>document.getElementById(id);
+
+const rWho=()=>{$("who").innerHTML=WHO.map(([g,l])=>`<button type="button" data-g="${g}" id="who-${g}" aria-pressed="${S.f===g}"><i></i>${l}</button>`).join("")+`<small>Grey stops are for everyone.</small>`};
+const rTabs=()=>{$("tabs").innerHTML=D.map((d,i)=>`<button type="button" role="tab" id="tab-${i+1}" aria-selected="${S.day===i+1}"><span class="td">Day ${i+1}, ${d.d}</span><span class="tt">${d.h}</span><span class="dots">${stops(i+1).map(s=>`<i data-g="${s.g}"></i>`).join("")}</span></button>`).join("")};
+const rRoute=()=>{const d=D[S.day-1],ss=stops(S.day);
+ $("dayhd").innerHTML=`<h2>Day ${S.day}: ${d.h}</h2><p>${d.a}, ${ss.length} stops</p>`;
+ const r=$("route");r.dataset.f=S.f||"";
+ r.innerHTML=ss.map((s,i)=>`<li class="st" data-g="${s.g}"><div class="tm">${s.t}</div><div class="rl"><i></i></div><div class="bd"><div class="row"><h3>${s.n}</h3><span class="tag">${TG[s.g]}</span></div><p>${s.w}</p>${s.tip?`<p class="tip"><b>Local expert:</b> ${s.tip}</p>`:""}${s.b?`<p class="bkf${S.bk[s.b]?" ok":""}">${S.bk[s.b]?"Booked":"Book ahead"}</p>`:""}</div></li>`+(s.x&&i<ss.length-1?`<li class="mv"><div class="tm"></div><div class="rl"></div><div class="bd">${s.x}</div></li>`:"")).join("")};
+const rCh=()=>{$("chs").innerHTML=C.map(c=>`<div class="q"><h3>${c.q}</h3><div class="opts">${c.o.map(([k,l,sm])=>`<button type="button" class="opt" id="opt-${c.id}-${k}" data-c="${c.id}" data-k="${k}" aria-pressed="${S[c.id]===k}"><b>${l}</b><small>${k==="a"&&!S.ok[c.id]?"<em>Agents' pick.</em>":""}${sm}</small></button>`).join("")}</div></div>`).join("")};
+const rBal=()=>{const h={wiz:0,art:0,roy:0};all().forEach(s=>{if(h[s.g]!=null)h[s.g]+=s.l});
+ const p=h.art+h.roy,m=Math.max(h.wiz,p)||1;
+ $("bal").innerHTML=`<span>Teen</span><div class="bar"><span data-g="wiz" style="width:${h.wiz/m*100}%"></span></div><span class="v">${hrs(h.wiz)}</span><span class="lg">Harry Potter</span>
+ <span>Parents</span><div class="bar"><span data-g="art" style="width:${h.art/m*100}%"></span><span data-g="roy" style="width:${h.roy/m*100}%"></span></div><span class="v">${hrs(p)}</span><span class="lg">${hrs(h.art)} modern art, ${hrs(h.roy)} royal</span>`};
+const rBud=()=>{const L=BUD.filter(b=>on(b[3])),t=L.reduce((a,b)=>a+b[2],0),cat={};L.forEach(b=>cat[b[0]]=(cat[b[0]]||0)+b[2]);
+ $("bTot").textContent=gbp(t);$("kTot").textContent=gbp(t);
+ $("bBar").innerHTML=Object.keys(CAT).filter(k=>cat[k]).map(k=>`<span title="${k}" style="width:${cat[k]/t*100}%;background:${CAT[k]}"></span>`).join("");
+ $("bTab").innerHTML=L.map(b=>`<tr><td><i style="background:${CAT[b[0]]}"></i>${b[1]}</td><td>${gbp(b[2])}</td></tr>`).join("")+`<tr class="free"><td>${FREE}</td><td>£0</td></tr>`};
+const rBk=()=>{const keys=Object.keys(BK).filter(k=>all().some(s=>s.b===k));
+ $("bk").innerHTML=keys.map(k=>`<li><label><input type="checkbox" id="bk-${k}" data-k="${k}" ${S.bk[k]?"checked":""}><span><b>${BK[k][0]}</b><small>${BK[k][1]}</small></span></label></li>`).join("")};
+const rKf=()=>{$("kStops").textContent=all().length;const w=C.filter(c=>!S.ok[c.id]).length;$("kCh").textContent=w?w+(w>1?" choices":" choice"):"All set"};
+const render=()=>{rWho();rTabs();rRoute();rCh();rBal();rBud();rBk();rKf()};
+
+const fromHash=()=>{const m=location.hash.match(/^#day-([123])$/);if(m){S.day=+m[1];rTabs();rRoute()}};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(!b)return;const n=+b.id.split("-")[1];if(location.hash!=="#day-"+n)location.hash="day-"+n;else{S.day=n;rTabs();rRoute()}});
+$("tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const n=(S.day+(e.key==="ArrowRight"?0:-2)+3)%3+1;location.hash="day-"+n;setTimeout(()=>$("tab-"+n)&&$("tab-"+n).focus(),0)});
+window.addEventListener("hashchange",fromHash);
+$("who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.f=S.f===b.dataset.g?null:b.dataset.g;rWho();rRoute()});
+$("chs").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;S[b.dataset.c]=b.dataset.k;S.ok[b.dataset.c]=true;save();render()});
+$("bk").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;S.bk[k]=e.target.checked;save();rRoute()});
+render();fromHash();
+}
+</script>
+</body>
+</html>
