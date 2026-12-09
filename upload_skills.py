@@ -15,15 +15,25 @@ import os
 from pathlib import Path
 
 from anthropic import Anthropic
+from dotenv import load_dotenv
+
+load_dotenv()
 from anthropic.lib import files_from_dir
 
 
-# Map skill directory name → specialist key that should get it
-SKILL_TO_SPECIALIST = {
-    "pricing-playbook": "pricing",
-    "legal-checklist":  "legal",
-    "competitive-intel": "competitive",
-}
+import hashlib
+
+from swarm_config import SKILL_TO_SPECIALIST
+
+
+def skill_digest(skill_dir: Path) -> str:
+    """Short hash of the skill files: a changed SKILL.md gets a new title, so it is re-uploaded."""
+    h = hashlib.sha256()
+    for f in sorted(skill_dir.rglob("*")):
+        if f.is_file():
+            h.update(f.relative_to(skill_dir).as_posix().encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()[:6]
 
 
 def main() -> None:
@@ -53,7 +63,7 @@ def main() -> None:
             print(f"  Skipping {skill_name} — no SKILL.md found")
             continue
 
-        display_title = skill_name.replace("-", " ").title()
+        display_title = f"{skill_name.replace('-', ' ').title()} {skill_digest(skill_dir)}"
 
         # 1. Upload the skill (or reuse if one already exists with this title)
         if display_title in existing_by_title:

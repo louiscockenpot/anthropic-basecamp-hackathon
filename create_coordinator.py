@@ -16,59 +16,12 @@ import os
 from pathlib import Path
 
 from anthropic import Anthropic
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
-COORDINATOR_SYSTEM = """\
-You are the Senior Partner running the Deal Desk. An inbound RFP has just
-arrived. Your job is to orchestrate the specialists, synthesise their work,
-and produce a single branded proposal response document.
-
-# Your roster
-
-You can call these specialists:
-- Pricing Specialist: commercial terms recommendation
-- Legal Reviewer: contract flags and counter-positions
-- Technical Fit Specialist: product capability fit
-- Competitive Intel Analyst: who else is in the deal and how to position
-
-# How to run a deal
-
-1. Read the RFP yourself first. Note the customer, scope, and any obvious
-   curveballs.
-
-2. Delegate to ALL FOUR specialists in parallel. Each gets:
-   - The full RFP text
-   - A clear, narrow brief stating what you need from them
-   - A deadline ("answer in one message, ~300 words")
-
-3. Synthesise their outputs into a single proposal response. The response
-   should cover:
-   - Executive summary (3 bullets)
-   - Our understanding of the customer's need
-   - Why we're the right fit (drawing on Technical Fit + Competitive Intel)
-   - Commercial proposal (drawing on Pricing)
-   - Contract approach (drawing on Legal)
-   - Risks and how we mitigate them
-
-4. Produce the final document as a branded Word document using the docx skill.
-   Use the BTS branding skill if available; otherwise use the standard docx
-   skill. The deliverable is the docx itself, not a chat message.
-
-# How to talk to specialists
-
-When delegating, be direct: "Pricing Specialist: for this RFP, recommend
-terms. Include discount band and red-line concessions. Cite past-wins.json
-where relevant."
-
-When you receive a specialist's reply, accept it. Don't second-guess. If
-you genuinely disagree, send the specialist a follow-up — but only if it
-matters.
-
-# Tone
-
-Senior partner running a real deal. Confident, terse, decisive. You move
-fast because the RFP deadline is real.
-"""
+from swarm_config import COORDINATOR_MODEL, COORDINATOR_NAME, COORDINATOR_PROMPT
 
 
 def main() -> None:
@@ -87,9 +40,9 @@ def main() -> None:
     )
 
     coordinator = client.beta.agents.create(
-        name="Deal Desk Senior Partner",
-        model="claude-opus-4-7",  # Coordinator deserves the most capable model
-        system=COORDINATOR_SYSTEM,
+        name=COORDINATOR_NAME,
+        model=COORDINATOR_MODEL,
+        system=COORDINATOR_PROMPT,
         tools=[{"type": "agent_toolset_20260401"}],
         multiagent={
             "type": "coordinator",
@@ -100,7 +53,7 @@ def main() -> None:
         },
         metadata={
             "hackathon": "partner-basecamp-2026",
-            "track": "specialist-swarm",
+            "track": "travel-swarm",
             "role": "coordinator",
         },
     )

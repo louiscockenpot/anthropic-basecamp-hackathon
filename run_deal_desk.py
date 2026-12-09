@@ -1,5 +1,5 @@
 """
-Run the Deal Desk swarm against the synthetic RFP.
+Run the Travel Swarm against the synthetic travel request.
 
 Inlines the RFP + past-wins + product-overview into the user message (simpler
 than Files API for hackathon-scale content). Streams events as they come in so
@@ -15,13 +15,15 @@ import os
 from pathlib import Path
 
 from anthropic import Anthropic
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
-RFP_PATH = Path("synthetic-data/rfp-acme-corp.md")
-SUPPORTING_FILES = [
-    Path("synthetic-data/past-wins.json"),
-    Path("synthetic-data/product-overview.md"),
-]
+from swarm_config import TRAVEL_REQUEST
+
+RFP_PATH = Path(TRAVEL_REQUEST)
+SUPPORTING_FILES: list[Path] = []
 OUTPUT_DIR = Path("outputs")
 
 
@@ -58,20 +60,21 @@ def main() -> None:
     session = client.beta.sessions.create(
         agent=coordinator_id,
         environment_id=environment_id,
-        title="Deal Desk — Acme Corp RFP",
+        title="Travel Swarm - itinerary",
     )
     Path(".last_session_id").write_text(session.id)
 
     user_message = (
-        "An RFP has just landed. Please run the standard Deal Desk process:\n"
-        "1. Read the RFP yourself.\n"
-        "2. Delegate to all four specialists in parallel.\n"
-        "3. Synthesise their replies.\n"
-        "4. Produce the final proposal response as a branded Word document "
-        "if you have access to a docx skill; otherwise output the response "
-        "as a structured markdown document.\n\n"
-        "Specialists have their own skills attached for their respective "
-        "domains. Move fast — the RFP deadline is real.\n\n"
+        "A new travel request has just arrived. Plan this trip:\n"
+        "1. Read the request yourself and note travellers, dates, budget and tastes.\n"
+        "2. Delegate to your four specialists in parallel (logistics, lodging, "
+        "activities, dining), each with a short self-contained brief.\n"
+        "3. Keep track of the decisions and synthesise their replies.\n"
+        "4. Write the final day-by-day itinerary (transport, lodging, activities, "
+        "meals, estimated budget, plan B for disruptions) as a markdown document. "
+        "Save it as itinerary.md in the working directory and also print it in "
+        "your final message.\n\n"
+        "Specialists have their own skills attached. Move fast.\n\n"
         f"{context}"
     )
 
@@ -112,8 +115,8 @@ def main() -> None:
                 break
 
     OUTPUT_DIR.mkdir(exist_ok=True)
-    transcript_path = OUTPUT_DIR / "coordinator-transcript.txt"
-    transcript_path.write_text("".join(final_text_parts))
+    transcript_path = OUTPUT_DIR / "coordinator-transcript.md"
+    transcript_path.write_text("".join(final_text_parts), encoding="utf-8")
     print(f"\nCoordinator transcript saved to {transcript_path}")
 
     # Pull every file the agents produced in the container
