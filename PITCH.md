@@ -1,68 +1,68 @@
-# Pitch : Travel Swarm (3 minutes)
+# Pitch: Travel Swarm (3 minutes)
 
-## 1. Le problème (30 s)
+## 1. The problem (30 s)
 
-Organiser 5 jours en famille, c'est 4 métiers à la fois : le transport, l'hébergement, les visites et
-les repas. Chacun dépend des autres (le quartier de l'hôtel change les trajets, une grève change le
-planning, une allergie change les restaurants). Aujourd'hui, les parents font ce travail seuls sur
-dix onglets, et un seul imprévu de l'actualité casse tout.
+Planning 5 days as a family means 4 jobs at once: transport, lodging, visits and meals. Each depends
+on the others (the hotel's neighbourhood changes the journeys, a strike changes the schedule, an
+allergy changes the restaurants). Today parents do this alone across ten browser tabs, and one piece
+of bad news breaks everything.
 
-## 2. L'architecture (45 s)
+## 2. The architecture (45 s)
 
-Un orchestrateur et 4 spécialistes sur Claude Managed Agents, chacun avec son propre skill métier et
-la recherche web.
+One orchestrator and 4 specialists on Claude Managed Agents, each with its own domain skill and web
+search.
 
 ```
-                     Demande de voyage (famille Martin)
+                     Travel request (the Martin family)
                                    │
                       ┌────────────▼────────────┐
-                      │  Travel Planner (Opus)  │  arbitre, budget, journal des décisions
+                      │  Travel Planner (Opus)  │  decides, budget, decision log
                       └──┬──────┬──────┬──────┬─┘
-           briefs en     │      │      │      │     parallèle
+            briefs in    │      │      │      │     parallel
        ┌─────────────────┘      │      │      └──────────────────┐
 ┌──────▼──────┐  ┌──────────────▼┐  ┌──▼─────────────┐  ┌───────▼──────┐
 │ Logistics   │  │ Lodging       │  │ Activities     │  │ Dining       │
-│ train, bus, │  │ quartier,     │  │ adultes,       │  │ allergies,   │
-│ grèves,     │  │ budget/nuit,  │  │ enfants,       │  │ horaires     │
-│ météo       │  │ licence       │  │ pièges locaux  │  │ enfants      │
+│ train, bus, │  │ neighbourhood,│  │ adults,        │  │ allergies,   │
+│ strikes,    │  │ budget/night, │  │ children,      │  │ children's   │
+│ weather     │  │ licence       │  │ local pitfalls │  │ schedule     │
 └─────────────┘  └───────────────┘  └────────────────┘  └──────────────┘
  logistics-       lodging-guide      activities-guide    dining-guide
  playbook
 ```
 
-Trois choix de conception :
+Three design choices:
 
-- **Les spécialistes ne voient pas la conversation.** L'orchestrateur écrit un brief complet pour
-  chacun : c'est ce qui rend le travail parallèle fiable.
-- **Les règles métier sont dans des skills**, pas dans les prompts : un expert voyage peut les modifier
-  sans toucher au code.
-- **L'orchestrateur décide avant de déléguer** (enveloppes budgétaires, quartier cible), puis tient un
-  journal des décisions : le résultat est traçable.
+- **The specialists do not see the conversation.** The orchestrator writes a complete brief for each
+  one: that is what makes parallel work reliable.
+- **The business rules live in skills**, not in prompts: a travel expert can change them without
+  touching the code.
+- **The orchestrator decides before delegating** (budget envelopes, target neighbourhood), then keeps a
+  decision log: the result is traceable.
 
-## 3. La démo (60 s)
+## 3. The demo (60 s)
 
-Montrer le fil d'événements en direct (`run_deal_desk.py`) :
+Show the live event stream:
 
-1. L'orchestrateur lit la demande : 2 adultes, 2 enfants de 6 et 9 ans, Paris → Barcelone,
-   19 au 23 décembre 2026, 3 500 €, allergie aux arachides.
-2. **4 threads s'ouvrent en même temps** : c'est le moment à montrer.
-3. La logistique cherche l'actualité réelle : grèves, météo, événements aux dates du voyage.
-4. Les réponses reviennent, l'orchestrateur arbitre et produit l'itinéraire.
+1. The orchestrator reads the request: 2 adults, 2 children aged 6 and 9, Paris → Barcelona,
+   19 to 23 December 2026, EUR 3,500, a peanut allergy.
+2. **4 threads open at the same time**: this is the moment to show.
+3. Logistics searches the real news: strikes, weather, events on the travel dates.
+4. The replies come back, the orchestrator makes the calls and produces the itinerary.
 
-Secours : si le passage en direct est trop long, montrer la sortie sauvegardée dans `outputs/`.
+Fallback: if the live run is too long, show the saved output in `outputs/`.
 
-## 4. Le résultat (30 s)
+## 4. The result (30 s)
 
-À compléter après le passage de A :
+To fill in after A's run:
 
-- Itinéraire jour par jour : [nombre] jours, budget estimé [X] € pour 3 500 € prévus.
-- Alerte actualité trouvée : [exemple réel de la logistique].
-- Plan B le plus utile : [exemple].
-- Décision de l'orchestrateur à citer : [exemple du journal des décisions].
+- Day-by-day itinerary: [number] days, estimated budget EUR [X] against EUR 3,500 planned.
+- News alert found: [real example from logistics].
+- Most useful plan B: [example].
+- An orchestrator decision to quote: [example from the decision log].
 
-## 5. Les suites (15 s)
+## 5. What's next (15 s)
 
-- Un vrai dialogue avec le voyageur au lieu d'une demande figée dans un fichier.
-- Réservation réelle via des API partenaires (train, hôtel, restaurants), avec validation humaine.
-- Surveillance de l'actualité jusqu'au départ, avec une alerte et un plan B si une grève est annoncée.
-- Le même modèle pour d'autres métiers : déplacements professionnels, séminaires, événements.
+- A real dialogue with the traveller instead of a request frozen in a file.
+- Real bookings through partner APIs (rail, hotels, restaurants), with human approval.
+- News monitoring until departure, with an alert and a plan B if a strike is announced.
+- The same pattern for other domains: business travel, offsites, events.
