@@ -63,10 +63,20 @@ async function botSay(text) {
 }
 
 async function userType(text) {
-  const b = add("user", "&#8203;");
-  b.textContent = "";
-  for (const ch of text) { b.textContent += ch; await sleep(22); }
-  scroll(); await sleep(450);
+  const b = add("user", "");
+  const chars = [...text];
+  const shown = document.createElement("span");
+  const rest = document.createElement("span");
+  rest.style.opacity = "0";
+  rest.textContent = text;
+  b.append(shown, rest);
+  scroll();
+  for (let i = 1; i <= chars.length; i++) {
+    shown.textContent = chars.slice(0, i).join("");
+    rest.textContent = chars.slice(i).join("");
+    await sleep(22);
+  }
+  await sleep(450);
 }
 
 async function swarm() {
