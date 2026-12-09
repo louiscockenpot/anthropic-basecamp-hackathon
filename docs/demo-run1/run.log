@@ -1,0 +1,144 @@
+WARNING: prompts.py not found - using placeholder prompts
+Loading RFP + supporting docs...
+  WARNING: synthetic-data\demande-voyage.md missing ΓÇö skipping
+  WARNING: using the sample travel request from swarm_config.py
+
+Starting session against coordinator agent_01FPvu32JMBsbAErc3gJEXCM...
+
+=== EVENT STREAM (this is the demo) ===
+
+[   2.2s]  > running   Travel Planner
+[  19.1s]  + spawned   Logistics Specialist
+[  19.1s]  -> brief    to Logistics Specialist
+[  19.4s]  + spawned   Lodging Specialist
+[  19.4s]  -> brief    to Lodging Specialist
+[  19.5s]  > running   Logistics Specialist
+[  19.7s]  > running   Lodging Specialist
+[  19.7s]  + spawned   Activities Specialist
+[  19.7s]  -> brief    to Activities Specialist
+[  19.9s]  + spawned   Dining Specialist
+[  20.0s]  -> brief    to Dining Specialist
+[  20.0s]  > running   Activities Specialist
+[  20.2s]  > running   Dining Specialist
+I've sent briefs to all four specialists (logistics, lodging, activities, dining). I'll put their replies together into the itinerary when they arrive.
+
+Decisions so far: family of 4 (kids aged 6 and 9), Sunday 18 to Thursday 22 April 2027 (4 nights), Γé¼3,000 budget not counting flights. No car. Family room required. Every meal must be safe for a tree-nut allergy. Plan around Monday closures.[  42.3s]  > running   Travel Planner
+[  42.4s]  <- reply    from Dining Specialist
+Dining is in. Still waiting on logistics, lodging and activities.[  51.5s]  > running   Travel Planner
+[  51.5s]  <- reply    from Lodging Specialist
+Lodging is in too: Gaud├¡'s Nest is the pick, at about Γé¼1,020ΓÇô1,220 including tourist tax, with Habitat Apartments as backup. Still waiting on logistics and activities.[  53.8s]  > running   Travel Planner
+[  53.8s]  <- reply    from Logistics Specialist
+Logistics is in: train via Sants, about Γé¼100ΓÇô150 for local transport using T-casual cards. Now waiting on activities.[  56.8s]  > running   Travel Planner
+[  56.8s]  <- reply    from Activities Specialist
+
+[ 101.5s]  tool: write
+
+[ 102.0s]  tool: bash
+I've planned the five days and saved the itinerary as `/itinerary.md`, with a copy in `/mnt/session/outputs/`. Spending comes to about Γé¼2,100ΓÇô2,400 of the Γé¼3,000, which leaves Γé¼600ΓÇô900 spare. The trip prices weren't confirmed: none of the specialists found 2027 rates. Ticket prices are from 2026 and lodging and food are estimates, so check each one when you book. I've also put in rough departure times for the trains; check them against the 2027 timetable.
+
+# Barcelona en famille: 18 to 22 April 2027
+
+**Travellers:** 2 adults and 2 children (6 and 9) ┬╖ **From:** Paris ┬╖ **Budget:** Γé¼3,000 excluding long-distance transport
+**Priorities:** Gaud├¡, the beach, modern art for the adults, fun for the kids ┬╖ **Constraints:** TREE-NUT ALLERGY, no car, family room
+
+> Prices marked (V) were checked on official sites, using 2026 rates because 2027 rates are not published yet. Prices marked (E) are estimates. Check them all again when you book.
+
+## Key decisions
+| Topic | Decision |
+|---|---|
+| Getting there | **Direct TGV/AVE train**, Paris Gare de Lyon ΓåÆ Barcelona Sants, about 6h25. Sants is on metro L3/L5, so there's no airport transfer. Fares run about Γé¼39ΓÇô150+ per adult and sit outside the budget. Book a changeable fare. |
+| Lodging | **Gaud├¡'s Nest, Sagrada Fam├¡lia** (Carrer de Lepant 273). It's a 2-bedroom 65 m┬▓ apartment with a kitchen, facing the basilica, 100 m from metro L2/L5. Backup: **Habitat Apartments Sagrada Fam├¡lia**. |
+| Why an apartment | With the kitchen you control breakfasts and some dinners. Hotel breakfast buffets carry a high nut risk. |
+| Local transport | **T-casual** cards (Γé¼13 for 10 trips, one card per person, V). Buy 7ΓÇô8 cards. Skip the Hola Barcelona card (4 ├ù Γé¼43.60, not worth it). |
+| Monday 19 | Picasso Museum and Fundaci├│ Mir├│ are closed, so this is Gaud├¡ day. |
+| Tuesday 20 | MACBA is closed, so this is CosmoCaixa and Casa Batll├│. |
+
+---
+
+## Day 1 ┬╖ Sunday 18 April: arrival
+- **Transport:** morning TGV/AVE from Gare de Lyon (for example around 10:00, arriving around 16:30; check the 2027 timetable). Then metro L5 from Sants to Sagrada Fam├¡lia, about 20 min.
+- **Lodging:** check in at Gaud├¡'s Nest. It's a Sunday, so confirm self check-in with the host in advance.
+- **Activity:** an evening walk around the outside of the Sagrada Fam├¡lia, with the Pla├ºa de Gaud├¡ pond and the playground on Pla├ºa de la Sagrada Fam├¡lia.
+- **Meals:** picnic on the train (pack it from home, nut-free). Do a supermarket run for breakfasts and snacks. Easy dinner in the apartment or a local pizzeria/tortilla in Eixample (~Γé¼55).
+
+## Day 2 ┬╖ Monday 19 April: Gaud├¡
+- **09:00 Sagrada Fam├¡lia** with a timed ticket and tower optional. Adults Γé¼26, under-11s free (V), so **Γé¼52**. Book weeks ahead.
+- Walk along Avinguda Gaud├¡ to **Sant Pau Modernist site** (outside view, about 10 min).
+- **Lunch:** men├║ del d├¡a in Eixample (~Γé¼60ΓÇô75).
+- **Afternoon: Park G├╝ell**, timed and online only. Adults Γé¼18, ages 7ΓÇô12 Γé¼13.50, under-7s free but still need a ticket (V), so **Γé¼49.50**. Get there by metro L3 to Vallcarca (escalators) or bus V19/24.
+- **Dinner:** Gr├ácia. Go down from the park to the squares (Pla├ºa del Sol, Pla├ºa de la Virreina), with terraces and pizza/pasta/burger places (~Γé¼55ΓÇô70).
+
+## Day 3 ┬╖ Tuesday 20 April: science and Casa Batll├│
+- **Morning: CosmoCaixa** science museum (flooded forest, kids' areas). Free under 16 (V), adults ~Γé¼6 (E), so **~Γé¼12**. Metro L7 to Av. Tibidabo, then bus 196 or a walk.
+- **Lunch:** around Sant Gervasi/Gr├ácia, men├║ (~Γé¼60).
+- **Afternoon: Casa Batll├│** on Passeig de Gr├ácia. Ages 0ΓÇô12 free (V), adults ~Γé¼39 (E), so **~Γé¼80**. Buy online, because the ticket office adds Γé¼6 per ticket. From the street you can see **Casa Mil├á (La Pedrera)**, two blocks away.
+- **Dinner:** in the apartment (kitchen) or Eixample (~Γé¼55).
+
+## Day 4 ┬╖ Wednesday 21 April: Born, Ciutadella and the beach
+- **10:00 Picasso Museum** (Born). Adults Γé¼14 online (V), under-18s normally free (E), so **~Γé¼28**.
+- **Late morning: Parc de la Ciutadella**, with the playground, rowing boats, the Cascada fountain and the mammoth statue.
+- **Lunch:** picnic in the park (supermarket, ~Γé¼30). This is the safest option for the allergy.
+- **Afternoon: Barceloneta or Nova Ic├ária beach**, for sand, playgrounds and the seafront promenade. The water is cold in April, so it's paddling only. Free.
+- **Adult option (art):** one adult does **MACBA** (Raval, open Wednesday until 19:30). Adults ~Γé¼12 (E), under-15s free (V). The other stays at the beach.
+- **Dinner:** Barceloneta, plain grilled fish or paella. **Ask: "┬┐lleva picada o almendra?"** (~Γé¼80ΓÇô110).
+
+## Day 5 ┬╖ Thursday 22 April: Montju├»c and departure
+- Pack up and check out, leaving luggage with the host or at a locker near Sants.
+- **10:00 Fundaci├│ Mir├│.** Adults Γé¼17 online (V), kids' rate not verified (probably free or reduced), so **~Γé¼34ΓÇô45**.
+- **Montju├»c cable car** for the view over the port. Adults ~Γé¼14 and kids ~Γé¼10 (E), so **~Γé¼48**.
+- **Lunch:** Montju├»c/Poble-sec, the cheapest area (~Γé¼15 per person men├║, ~Γé¼60).
+- **Afternoon:** metro or a walk down to Sants (it's next to Montju├»c), then the afternoon TGV to Paris (check the 2027 timetable). Pack a nut-free picnic for the train.
+
+---
+
+## Estimated budget (excluding ParisΓçäBarcelona train)
+| Item | Estimate |
+|---|---|
+| Lodging, 4 nights (Γé¼230ΓÇô280/night) | Γé¼920ΓÇô1,120 |
+| Tourist tax (adults only, under-17s exempt) | ~Γé¼100 |
+| Local transport (T-casual cards) | ~Γé¼100ΓÇô110 |
+| Activities (Sagrada 52, Park G├╝ell 49.50, CosmoCaixa 12, Batll├│ 80, Picasso 28, Mir├│ 34ΓÇô45, cable car 48, MACBA 12) | ~Γé¼315ΓÇô330 |
+| Food (~Γé¼150/day, a bit less with breakfasts in the apartment) | ~Γé¼650ΓÇô750 |
+| **Subtotal** | **~Γé¼2,085ΓÇô2,410** |
+| Buffer (taxis, rainy-day Aquarium Γé¼92, extras) | ~Γé¼590ΓÇô915 |
+| **Total** | **Γëñ Γé¼3,000** Γ£à |
+
+---
+
+## Tree-nut allergy: rules for the whole trip
+- **Avoid:** romesco, salvitxada, **picada** (in many stews, sauces, meatballs and fish dishes), xat├│, cal├ºot sauce, ├▒ora sauces, pesto, turr├│n, panellets, marzipan, ensaimadas and filled pastries, tarta de Santiago, praline/Nutella, **ice cream (cross-contact)**, muesli, some crema catalana and cakes.
+- **Usually safe (confirm every time):** pa amb tom├áquet, tortilla, plain grilled meat or fish, jam├│n, paella or fideu├á *without picada*, plain pasta, fruit, plain yogurt. Croquetas and bravas: check the sauce and the fryer. Horchata is made from tiger nut, which is not a tree nut, but some versions add almond, so ask.
+- **Card (ES):** *"Mi hijo/a tiene alergia GRAVE a los frutos secos de c├íscara (almendras, avellanas, nueces, pistachos, anacardos). No puede comer ni trazas. ┬┐Puede confirmar ingredientes y evitar contaminaci├│n cruzada?"*
+- **Carry at all times:** 2 adrenaline auto-injectors, antihistamines, and the prescription or a doctor's letter. Pack safe snacks from home.
+- **Emergency: 112.** Paediatric A&E open 24/7 at **Hospital Sant Joan de D├⌐u**, Pg. Sant Joan de D├⌐u 2, Esplugues, tel. 932 804 000. Pharmacy on duty: farmaciasguardia.
+
+---
+
+## Plan B
+| Disruption | Fallback |
+|---|---|
+| Train cancelled or strike (SNCF/Renfe) | Book a changeable fare. Switch to a Paris ΓåÆ BCN flight (Aerob├║s Γé¼7.75 one-way, or a taxi for 4 at ~Γé¼35ΓÇô45), or a Ouigo/Flixbus coach. Check strike notices 1ΓÇô2 weeks before. |
+| Metro strike | Minimum service still runs. Use buses, tram or taxis. Eixample, Gr├ácia and Born are walkable. |
+| Rain | Swap the beach for the **Aquarium** (family pack 2+2 Γé¼92, V) or **CosmoCaixa**. Do Park G├╝ell on another day (book a refundable or flexible slot if you can). |
+| Sagrada or Park G├╝ell sold out | Book now. If you miss it, try the official site for released slots the evening before, or swap to Casa Mil├á. |
+| Lodging falls through | Habitat Apartments Sagrada Fam├¡lia (Γé¼200ΓÇô260/night), or Aspasios / Feelathome Poblenou near the beach. Check the tourist licence number before paying. |
+| Allergic reaction | Auto-injector, then call 112, then Sant Joan de D├⌐u. |
+| Kids tired | Drop MACBA or Mir├│ and go to Ciutadella or the beach. If the Tibidabo amusement park is open (check the 2027 calendar), it's a bonus (~Γé¼100ΓÇô150 for the family). |
+
+## Book now
+1. Paris Γçä Barcelona train (changeable fare)
+2. Gaud├¡'s Nest (confirm the licence, cancellation terms and Sunday check-in)
+3. Sagrada Fam├¡lia (Mon 09:00), Park G├╝ell (Mon afternoon), Casa Batll├│ (Tue afternoon): all online
+4. Picasso (Wed 10:00) and Mir├│ (Thu 10:00) online
+
+[ 128.1s]  swarm finished
+
+Coordinator transcript saved to outputs\coordinator-transcript.md
+
+Downloading deliverables from the session container...
+  itinerary.md  ->  outputs\itinerary.md
+
+Downloaded 1 file(s) to outputs/
+
+View the full session (including all sub-agent threads) at:
+  https://platform.claude.com/sessions/sesn_01UKv4MVnxvK6ausZPrHxXit
