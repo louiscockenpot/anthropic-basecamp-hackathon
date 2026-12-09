@@ -1,54 +1,53 @@
-# Demande de voyage : famille Martin
+# Travel request: the Martin family
 
-Ce document remplace le questionnaire du Travel Planner : il contient toutes les réponses du client.
+This document replaces the Travel Planner's questionnaire: it holds all of the client's answers.
 
-## Voyageurs
+## Travellers
 
-- Claire (41 ans) et Julien (43 ans) Martin.
-- Léa (9 ans) et Hugo (6 ans). Hugo se fatigue vite : pas plus de 2 h de marche par demi-journée.
+- Claire (41) and Julien (43) Martin.
+- Léa (9) and Hugo (6). Hugo tires quickly: no more than 2 hours of walking per half-day.
 
-## Trajet et dates
+## Route and dates
 
-- Départ : Paris (domicile dans le 11e arrondissement, près de la gare de Lyon).
-- Destination : Barcelone (Espagne).
-- Dates : du samedi 19 au mercredi 23 décembre 2026 (5 jours, 4 nuits), début des vacances de Noël.
-  Retour à Paris le 23 au soir : le réveillon se passe en famille à Paris.
-- Pas de voiture, pas d'avion si possible (choix écologique). Le train est préféré.
+- From: Paris (home in the 11th arrondissement, near Gare de Lyon).
+- To: Barcelona (Spain).
+- Dates: Saturday 19 to Wednesday 23 December 2026 (5 days, 4 nights), start of the Christmas holidays.
+  Back in Paris on the evening of the 23rd: Christmas Eve is spent with family in Paris.
+- No car, and no plane if possible (environmental choice). Train preferred.
 
 ## Budget
 
-- 3 500 € tout compris pour les 4 personnes : transport aller-retour, hébergement, visites, repas,
-  déplacements sur place.
-- Plafond hébergement : 200 € par nuit pour la famille.
-- Une soirée « plaisir » pour les parents est possible (dîner autour de 120 € pour 2).
+- EUR 3,500 all-inclusive for the 4 of them: return transport, lodging, visits, meals, local transport.
+- Lodging cap: EUR 200 per night for the family.
+- One "treat" evening for the parents is fine (dinner around EUR 120 for 2).
 
-## Hébergement
+## Lodging
 
-- Un appartement ou une chambre familiale avec 2 chambres séparées (ou une suite).
-- Quartier calme le soir, à moins de 10 minutes à pied d'un métro.
-- Machine à laver ou cuisine appréciées, mais pas obligatoires.
+- An apartment or a family room with 2 separate bedrooms (or a suite).
+- Quiet area in the evening, less than 10 minutes' walk from a metro station.
+- Washing machine or kitchen appreciated, not required.
 
-## Goûts et envies
+## Tastes and wishes
 
-- Claire : architecture (Gaudí), musées d'art (Picasso, Miró).
-- Julien : football (visite du stade), marchés, cuisine locale.
-- Léa : animaux, sciences, la mer.
-- Hugo : Lego, parcs de jeux, tout ce qui bouge (téléphérique, bateau).
-- Toute la famille : au moins une demi-journée au grand air (parc, bord de mer) pour souffler, et
-  l'ambiance de Noël (marchés, illuminations).
+- Claire: architecture (Gaudí), art museums (Picasso, Miró).
+- Julien: football (stadium tour), markets, local food.
+- Léa: animals, science, the sea.
+- Hugo: Lego, playgrounds, anything that moves (cable car, boat).
+- The whole family: at least half a day outdoors (park, seafront) to breathe, and the Christmas
+  atmosphere (markets, lights).
 
-## Contraintes
+## Constraints
 
-- Hugo est allergique aux arachides (cacahuètes) : à signaler dans chaque restaurant.
-- Léa ne mange pas de poisson cru.
-- Dîner au plus tard à 20 h (les enfants se couchent vers 21 h 30), alors que les Barcelonais dînent
-  tard : prévoir des solutions.
-- Pas plus d'une grande visite payante par jour.
-- Réserver à l'avance ce qui affiche complet (Sagrada Família, Park Güell).
+- Hugo is allergic to peanuts: to be flagged in every restaurant.
+- Léa does not eat raw fish.
+- Dinner by 8 pm at the latest (the children go to bed around 9:30 pm), while locals in Barcelona dine
+  late: plan for it.
+- No more than one major paid visit per day.
+- Book ahead whatever sells out (Sagrada Família, Park Güell).
 
-## Ce que la famille attend
+## What the family expects
 
-- Un itinéraire jour par jour : transports, hébergement, visites, repas, budget estimé.
-- Un plan B pour chaque imprévu probable (grève, pluie, fermeture, événement).
-- Les pièges à éviter (pickpockets, attrape-touristes, files d'attente).
-- Réponse en français.
+- A day-by-day itinerary: transport, lodging, visits, meals, estimated budget.
+- A plan B for each likely disruption (strike, rain, closure, event).
+- Pitfalls to avoid (pickpockets, tourist traps, queues).
+- Answer in English.

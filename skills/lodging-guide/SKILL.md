@@ -1,44 +1,43 @@
 ---
 name: lodging-guide
-description: Règles pour choisir un hébergement de vacances en famille. À utiliser pour recommander 2 ou 3 options classées (hôtel, appart-hôtel, appartement) selon le quartier, le budget par nuit, les critères famille et la légalité de la location, avec le coût total taxes comprises.
+description: Rules for choosing family holiday lodging. Use to recommend 2 or 3 ranked options (hotel, aparthotel, apartment) by neighbourhood, budget per night, family criteria and rental legality, with the total cost including taxes.
 ---
 
 # Lodging Guide
 
-## Règles métier
+## Business rules
 
-- Respecter le plafond par nuit du client, taxe de séjour comprise. Calculer le total du séjour.
-- Famille avec enfants : 2 chambres séparées ou une suite, lits réels pour les enfants (pas de canapé
-  pour plus d'une nuit), ascenseur si bagages lourds, baignoire appréciée.
-- Moins de 10 minutes à pied d'un métro, idéalement sur une ligne qui dessert la gare d'arrivée.
-- Quartier calme le soir : éviter les rues de bars et de fête, les grandes places touristiques.
-- Cuisine ou kitchenette : un vrai avantage avec des enfants (petits-déjeuners, dîners tôt).
-- Annulation gratuite jusqu'à 48 h avant l'arrivée, préférée en cas de grève ou d'imprévu.
-- Location d'appartement : vérifier que l'annonce affiche un numéro de licence touristique valide. Dans
-  plusieurs villes (dont Barcelone, licences HUTB), les locations sans licence sont illégales et
-  peuvent être annulées.
-- Taxe de séjour : vérifier le montant actuel par personne et par nuit, et l'exonération des enfants.
+- Respect the client's cap per night, tourist tax included. Compute the total for the stay.
+- Family with children: 2 separate bedrooms or a suite, real beds for the children (no sofa bed for
+  more than one night), a lift if luggage is heavy, a bathtub appreciated.
+- Less than 10 minutes' walk from a metro station, ideally on a line serving the arrival station.
+- Quiet area in the evening: avoid bar and nightlife streets and the big tourist squares.
+- Kitchen or kitchenette: a real plus with children (breakfasts, early dinners).
+- Free cancellation up to 48 hours before arrival, preferred in case of a strike or disruption.
+- Apartment rentals: check that the listing shows a valid tourist licence number. In several cities
+  (including Barcelona, HUTB licences), unlicensed rentals are illegal and can be cancelled.
+- Tourist tax: check the current amount per person per night, and whether children are exempt.
 
-## Choisir le quartier
+## Choosing the neighbourhood
 
-Pour chaque ville, classer 3 quartiers sur : calme le soir, accès métro, distance aux visites
-prioritaires, sécurité, commerces (supermarché, pharmacie), parcs pour les enfants.
-Exemple Barcelone : l'Eixample (Dreta, Sant Antoni) et Gràcia en hauteur sont centraux et familiaux ;
-Poblenou est calme et proche de la mer ; le Raval, le Barri Gòtic et la Barceloneta sont bruyants
-le soir et plus exposés aux pickpockets.
+For each city, rank 3 neighbourhoods on: quiet in the evening, metro access, distance to the priority
+visits, safety, shops (supermarket, pharmacy), parks for the children.
+Barcelona example: the Eixample (Dreta, Sant Antoni) and upper Gràcia are central and family-friendly;
+Poblenou is quiet and close to the sea; the Raval, the Barri Gòtic and the Barceloneta are noisy in
+the evening and more exposed to pickpockets.
 
 ## Sources
 
-Booking.com et Hotels.com (filtres famille, annulation gratuite), Airbnb (vérifier la licence), sites
-des appart-hôtels, Google Maps (distance réelle au métro, bruit), avis TripAdvisor récents (moins de
-6 mois, chercher « bruit », « famille », « propreté »).
+Booking.com and Hotels.com (family and free-cancellation filters), Airbnb (check the licence),
+aparthotel websites, Google Maps (real walking distance to the metro, noise), recent TripAdvisor reviews
+(under 6 months; search for "noise", "family", "clean").
 
-## Format de réponse au coordinateur (moins de 400 mots)
+## Response format for the coordinator (under 400 words)
 
-Pour chaque option, classée de 1 à 3 :
+For each option, ranked 1 to 3:
 
-| Rang | Nom et type | Quartier | Prix par nuit | Total séjour (taxe incluse) | Métro (min à pied) |
+| Rank | Name and type | Neighbourhood | Price per night | Total stay (tax included) | Metro (min walk) |
 
-Puis, pour chaque option : 2 points forts pour la famille, 1 point faible, conditions d'annulation,
-lien ou source. Finir par la recommandation et pourquoi, en 2 phrases, et l'adresse retenue pour que
-les autres spécialistes calculent les trajets.
+Then, for each option: 2 strengths for the family, 1 weakness, cancellation terms, link or source.
+End with the recommendation and why, in 2 sentences, and the chosen address so the other specialists
+can compute journeys.

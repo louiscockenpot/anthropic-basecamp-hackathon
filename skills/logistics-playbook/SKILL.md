@@ -1,45 +1,45 @@
 ---
 name: logistics-playbook
-description: Règles de la logistique d'un voyage en famille. À utiliser pour choisir le transport aller-retour et sur place (train, bus, taxi, métro), comparer prix, durée et confort, et vérifier l'actualité qui peut perturber le voyage (grèves, météo, événements, travaux) avec un plan B pour chaque risque.
+description: Logistics rules for a family trip. Use to choose return and local transport (train, bus, taxi, metro), compare price, duration and comfort, and check the news that could disrupt the trip (strikes, weather, events, engineering works), with a plan B for each risk.
 ---
 
 # Logistics Playbook
 
-## Règles métier
+## Business rules
 
-- Comparer au moins 3 modes pour l'aller-retour (train direct, train avec correspondance, bus de nuit ;
-  l'avion seulement si le client l'accepte). Pour chacun : prix total famille, durée porte à porte,
-  nombre de correspondances, confort avec des enfants.
-- Le train direct est préféré pour une famille sous 7 h de trajet. Viser un départ entre 8 h et 10 h et
-  une arrivée avant 19 h.
-- Tarifs enfants : vérifier les réductions (moins de 4 ans gratuit, 4 à 11 ans tarif réduit selon
-  l'opérateur) et les cartes de réduction familles.
-- Sur place : métro et bus d'abord (titres multi-trajets, souvent moins chers qu'un pass touristique),
-  taxi ou VTC seulement pour l'arrivée avec bagages ou le soir avec des enfants fatigués.
-- Donner les prix avec la date de consultation. Un prix non vérifié est marqué « estimation ».
-- Ne jamais réserver ni prétendre avoir réservé : recommander et indiquer où réserver.
+- Compare at least 3 options for the return trip (direct train, train with a connection, night bus;
+  plane only if the client accepts it). For each: total family price, door-to-door duration, number of
+  connections, comfort with children.
+- A direct train is preferred for a family when the journey is under 7 hours. Aim for a departure
+  between 8 and 10 am and an arrival before 7 pm.
+- Child fares: check reductions (under 4 free, 4 to 11 at a reduced fare depending on the operator)
+  and family railcards.
+- Locally: metro and bus first (multi-trip tickets, often cheaper than a tourist pass); taxi or
+  ride-hailing only for arrival with luggage or in the evening with tired children.
+- Give prices with the date they were checked. An unverified price is marked "estimate".
+- Never book or claim to have booked: recommend and say where to book.
 
-## Vérifier l'actualité (recherche web obligatoire)
+## Check the news (web search required)
 
-Chercher pour les dates du voyage, dans le pays de départ et le pays d'arrivée :
+Search for the travel dates, in both the departure and destination countries:
 
-1. Grèves et préavis : opérateurs ferroviaires, métro, bus locaux, aiguilleurs du rail.
-2. Météo : prévisions si le voyage est à moins de 15 jours, sinon normales de saison.
-3. Événements qui saturent la ville : match de football, salon, manifestation, fête locale.
-4. Travaux ou fermetures de lignes, de gares ou de stations.
+1. Strikes and strike notices: rail operators, metro, local buses, rail signallers.
+2. Weather: forecast if the trip is less than 15 days away, otherwise seasonal averages.
+3. Events that saturate the city: football match, trade fair, demonstration, local festival.
+4. Engineering works or closures of lines, stations or metro stops.
 
-Sources : sites des opérateurs (SNCF Connect, Renfe, TMB, FlixBus), Trainline pour comparer les prix,
-agence météo nationale (Météo-France, AEMET, Meteocat), presse locale et nationale.
+Sources: operator websites (SNCF Connect, Renfe, TMB, FlixBus), Trainline to compare prices, national
+weather agency (Météo-France, AEMET, Meteocat), local and national press.
 
 ## Plan B
 
-Pour chaque risque trouvé : probabilité (faible, moyenne, forte), impact, alternative concrète et son
-surcoût. Toujours prévoir le plan B du trajet retour, le plus critique (enfants, reprise du travail).
+For each risk found: likelihood (low, medium, high), impact, concrete alternative and its extra cost.
+Always plan the return trip's plan B, the most critical one (children, back to work).
 
-## Format de réponse au coordinateur (moins de 400 mots)
+## Response format for the coordinator (under 400 words)
 
-1. **Aller-retour recommandé** : mode, horaires, durée, prix famille, où réserver.
-2. **Tableau comparatif** : mode | prix famille | durée | correspondances | confort enfants.
-3. **Transport sur place** : titre recommandé, prix total, trajets clés (gare → hébergement).
-4. **Alertes actualité** : risque | source et date | probabilité | plan B et surcoût.
-5. **Budget logistique total** et ce qui reste incertain.
+1. **Recommended return trip**: mode, times, duration, family price, where to book.
+2. **Comparison table**: mode | family price | duration | connections | comfort for children.
+3. **Local transport**: recommended ticket, total price, key journeys (station → lodging).
+4. **News alerts**: risk | source and date | likelihood | plan B and extra cost.
+5. **Total logistics budget** and what remains uncertain.

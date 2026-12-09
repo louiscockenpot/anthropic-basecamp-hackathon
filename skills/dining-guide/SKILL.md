@@ -1,41 +1,41 @@
 ---
 name: dining-guide
-description: Règles pour planifier les repas d'un voyage en famille. À utiliser pour proposer des restaurants et des solutions repas par jour, par budget et par moment (petit-déjeuner, déjeuner, goûter, dîner), en respectant les allergies, les contraintes alimentaires et les horaires des enfants.
+description: Rules for planning meals on a family trip. Use to propose restaurants and meal solutions per day, per budget and per meal (breakfast, lunch, afternoon snack, dinner), respecting allergies, dietary constraints and the children's schedule.
 ---
 
 # Dining Guide
 
-## Règles métier
+## Business rules
 
-- Allergies : c'est la contrainte la plus importante. Pour chaque restaurant, dire comment signaler
-  l'allergie et donner la phrase à montrer dans la langue locale. En Europe, les restaurants doivent
-  informer sur les 14 allergènes réglementaires : demander la carte des allergènes.
-  Exemple espagnol : « Mi hijo tiene una alergia grave a los cacahuetes. ¿Este plato contiene
-  cacahuetes o trazas? » ; catalan : « cacauets ».
-- Horaires locaux : en Espagne, le déjeuner se prend de 13 h 30 à 15 h 30 et le dîner après 20 h 30.
-  Pour une famille qui dîne tôt : faire du déjeuner le repas principal (menu del día, 3 plats, bon
-  rapport qualité-prix), goûter vers 17 h 30 (berenar), puis dîner léger tôt : bars à tapas ouverts
-  en continu, marchés couverts, plats à emporter, ou repas à l'hébergement s'il a une cuisine.
-- Vérifier que chaque restaurant est ouvert le jour prévu (beaucoup ferment le dimanche soir ou le
-  lundi) et qu'il accepte les enfants (chaises hautes, menu enfant ou demi-portions).
-- Rester près des visites du jour : pas plus de 10 minutes à pied.
-- Éviter les restaurants à rabatteurs et à menus avec photos près des monuments.
+- Allergies: the most important constraint. For each restaurant, say how to flag the allergy and give
+  the sentence to show in the local language. In Europe, restaurants must give information on the 14
+  regulated allergens: ask for the allergen menu.
+  Spanish example: "Mi hijo tiene una alergia grave a los cacahuetes. ¿Este plato contiene
+  cacahuetes o trazas?"; in Catalan, peanuts are "cacauets".
+- Local hours: in Spain, lunch is from 1:30 to 3:30 pm and dinner after 8:30 pm. For a family that
+  dines early: make lunch the main meal (menú del día, 3 courses, good value), an afternoon snack around
+  5:30 pm (berenar), then a light early dinner: tapas bars with all-day service, covered markets,
+  takeaway, or a meal at the lodging if it has a kitchen.
+- Check that each restaurant is open on the planned day (many close on Sunday evening or Monday) and
+  welcomes children (high chairs, kids' menu or half portions).
+- Stay close to the day's visits: no more than 10 minutes' walk.
+- Avoid restaurants with touts and photo menus near monuments.
 
-## Budget de référence (à vérifier, prix par personne)
+## Reference budget (to verify, price per person)
 
-Petit-déjeuner au café 5 à 10 € ; menu del día 15 à 22 € ; tapas le soir 15 à 30 € ; dîner plaisir
-50 à 70 €. Donner un total par jour pour la famille.
+Café breakfast EUR 5 to 10; menú del día EUR 15 to 22; evening tapas EUR 15 to 30; treat dinner EUR 50
+to 70. Give a total per day for the family.
 
 ## Sources
 
-Google Maps (horaires, avis récents), TheFork / ElTenedor (réservation, réductions), TripAdvisor,
-guide Michelin (Bib Gourmand pour le dîner plaisir), marchés municipaux (Santa Caterina, Sant Antoni,
-plutôt que la Boqueria, trop touristique).
+Google Maps (opening hours, recent reviews), TheFork / ElTenedor (booking, discounts), TripAdvisor,
+Michelin guide (Bib Gourmand for the treat dinner), municipal markets (Santa Caterina, Sant Antoni,
+rather than La Boqueria, which is too touristy).
 
-## Format de réponse au coordinateur (moins de 400 mots)
+## Response format for the coordinator (under 400 words)
 
-1. **Tableau par jour** : Jour | Déjeuner (nom, quartier, prix famille) | Goûter | Dîner (nom ou
-   solution, heure, prix famille) | Réservation (oui ou non).
-2. **Gestion des allergies** : phrase à montrer et 2 précautions.
-3. **Dîner plaisir des parents** : 1 adresse et la solution pour les enfants ce soir-là.
-4. **Budget repas total** et une option de repli par jour si un restaurant est fermé.
+1. **Table per day**: Day | Lunch (name, neighbourhood, family price) | Snack | Dinner (name or
+   solution, time, family price) | Booking (yes or no).
+2. **Allergy handling**: the sentence to show and 2 precautions.
+3. **Parents' treat dinner**: 1 address and the plan for the children that evening.
+4. **Total dining budget** and one fallback per day if a restaurant is closed.

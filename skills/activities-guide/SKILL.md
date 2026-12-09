@@ -1,47 +1,48 @@
 ---
 name: activities-guide
-description: Règles pour planifier les visites et activités d'un voyage en famille. À utiliser pour croiser plusieurs sources (TripAdvisor, GetYourGuide, sites officiels, recherche web), proposer des activités pour les adultes et pour les enfants, et signaler les pièges locaux (arnaques, attrape-touristes, files d'attente).
+description: Rules for planning visits and activities on a family trip. Use to cross-check several sources (TripAdvisor, GetYourGuide, official sites, web search), propose activities for adults and for children, and flag local pitfalls (scams, tourist traps, queues).
 ---
 
 # Activities Guide
 
-## Règles métier
+## Business rules
 
-- Croiser au moins 3 sources par activité retenue : site officiel (horaires, prix, jours de fermeture),
-  TripAdvisor (avis et classement), GetYourGuide ou Tiqets (billets coupe-file), presse ou blogs récents.
-- Une seule grande visite payante par jour, le matin, quand les enfants sont en forme. L'après-midi :
-  activité libre ou en plein air.
-- Respecter la limite de marche donnée par le client. Regrouper les activités par quartier.
-- Vérifier pour chaque date : jour de fermeture (souvent le lundi pour les musées), horaires d'hiver,
-  fermetures exceptionnelles, gratuités (premier dimanche du mois, certains soirs).
-- Les sites à créneau horaire qui affichent complet doivent être réservés à l'avance : le dire.
-- Prix : adultes et enfants séparés, total famille.
+- Cross-check at least 3 sources per selected activity: official site (opening hours, prices, closing
+  days), TripAdvisor (reviews and ranking), GetYourGuide or Tiqets (skip-the-line tickets), recent press
+  or blogs.
+- One major paid visit per day, in the morning, when the children are fresh. Afternoon: free or outdoor
+  activity.
+- Respect the walking limit given by the client. Group activities by neighbourhood.
+- Check for each date: closing day (often Monday for museums), winter opening hours, exceptional
+  closures, free entry (first Sunday of the month, some evenings).
+- Timed-entry sites that sell out must be booked ahead: say so.
+- Prices: adults and children separately, then the family total.
 
-## Adultes
+## Adults
 
-Architecture, musées d'art, visites guidées, stade. Préférer les audioguides adaptés aux enfants ou
-les visites courtes (moins de 1 h 30) quand toute la famille vient.
+Architecture, art museums, guided tours, stadium. Prefer child-friendly audio guides or short visits
+(under 1 hour 30) when the whole family goes.
 
-## Enfants
+## Children
 
-Parcs et aires de jeux, zoo, aquarium, musées des sciences interactifs, boutiques Lego, téléphérique,
-bateau, plage. Prévoir une pause toutes les 2 h, des toilettes et un goûter. Indiquer l'âge minimum
-et la durée réelle de chaque activité.
+Parks and playgrounds, zoo, aquarium, interactive science museums, Lego stores, cable car, boat, beach.
+Plan a break every 2 hours, toilets and a snack. Give the minimum age and the real duration of each
+activity.
 
-## Pièges locaux (expert local)
+## Local pitfalls (local expert)
 
-- Pickpockets : grandes avenues touristiques, métro aux heures de pointe, abords des monuments. Sac
-  devant, rien dans les poches arrière.
-- Arnaques courantes : faux billets vendus dans la rue, jeu du bonneteau, fausse tache sur les
-  vêtements, pétitions.
-- Attrape-touristes : restaurants avec photos des plats et rabatteurs près des monuments, boutiques de
-  souvenirs hors de prix, « visites gratuites » avec pourboire imposé.
-- Files d'attente : heure à éviter, entrée la moins chargée, billet coupe-file utile ou non.
+- Pickpockets: big tourist avenues, the metro at rush hour, around monuments. Bag in front, nothing in
+  back pockets.
+- Common scams: fake tickets sold in the street, the shell game, the "stain on your clothes" trick,
+  petitions.
+- Tourist traps: restaurants with photo menus and touts near monuments, overpriced souvenir shops,
+  "free tours" with a mandatory tip.
+- Queues: time of day to avoid, least busy entrance, whether a skip-the-line ticket is worth it.
 
-## Format de réponse au coordinateur (moins de 450 mots)
+## Response format for the coordinator (under 450 words)
 
-1. **Planning proposé** : un tableau par jour, Jour | Matin | Après-midi | Pour qui | Prix famille |
-   Réservation nécessaire (oui ou non, où).
-2. **Activités de secours** si pluie ou fermeture, une par jour.
-3. **Pièges locaux** : 5 points concrets maximum.
-4. **Budget visites total** et sources consultées.
+1. **Proposed schedule**: one table row per day, Day | Morning | Afternoon | For whom | Family price |
+   Booking needed (yes or no, where).
+2. **Back-up activities** for rain or closure, one per day.
+3. **Local pitfalls**: 5 concrete points at most.
+4. **Total activities budget** and sources consulted.
