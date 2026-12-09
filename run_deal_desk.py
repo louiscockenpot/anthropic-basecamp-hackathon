@@ -20,7 +20,24 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-from swarm_config import TRAVEL_REQUEST
+import time
+
+from swarm_config import SAMPLE_REQUEST, TRAVEL_REQUEST
+
+os.system("")  # enable ANSI colours in the Windows console
+COLOURS = ["[96m", "[93m", "[95m", "[92m", "[94m", "[91m"]
+RESET, BOLD, DIM = "[0m", "[1m", "[2m"
+_agent_colour: dict[str, str] = {}
+START = time.monotonic()
+
+
+def tag(name: str) -> str:
+    colour = _agent_colour.setdefault(name, COLOURS[len(_agent_colour) % len(COLOURS)])
+    return f"{colour}{BOLD}{name}{RESET}"
+
+
+def clock() -> str:
+    return f"{DIM}[{time.monotonic() - START:6.1f}s]{RESET}"
 
 RFP_PATH = Path(TRAVEL_REQUEST)
 SUPPORTING_FILES: list[Path] = []
@@ -34,7 +51,10 @@ def load_inputs_as_context() -> str:
             print(f"  WARNING: {path} missing — skipping")
             continue
         print(f"  including {path.name}")
-        blocks.append(f"=====  DOCUMENT: {path.name}  =====\n{path.read_text()}")
+        blocks.append(f"=====  DOCUMENT: {path.name}  =====\n{path.read_text(encoding='utf-8')}")
+    if not blocks:
+        print("  WARNING: using the sample travel request from swarm_config.py")
+        blocks.append(f"=====  DOCUMENT: travel request  =====\n{SAMPLE_REQUEST}")
     return "\n\n".join(blocks)
 
 
@@ -95,23 +115,23 @@ def main() -> None:
         for event in stream:
             t = event.type
             if t == "session.thread_created":
-                print(f"  [thread spawned]   {event.agent_name}", flush=True)
+                print(f"{clock()}  + spawned   {tag(event.agent_name)}", flush=True)
             elif t == "session.thread_status_running":
                 name = getattr(event, "agent_name", "?")
-                print(f"  [thread running]   {name}", flush=True)
+                print(f"{clock()}  > running   {tag(name)}", flush=True)
             elif t == "agent.thread_message_received":
-                print(f"  [reply ←]          {event.from_agent_name}", flush=True)
+                print(f"{clock()}  <- reply    from {tag(event.from_agent_name)}", flush=True)
             elif t == "agent.thread_message_sent":
-                print(f"  [delegate →]       {event.to_agent_name}", flush=True)
+                print(f"{clock()}  -> brief    to {tag(event.to_agent_name)}", flush=True)
             elif t == "agent.message":
                 for block in event.content:
                     if getattr(block, "type", None) == "text":
                         final_text_parts.append(block.text)
                         print(block.text, end="", flush=True)
             elif t == "agent.tool_use":
-                print(f"\n  [tool: {getattr(event, 'name', '?')}]", flush=True)
+                print(f"\n{clock()}  {DIM}tool: {getattr(event, 'name', '?')}{RESET}", flush=True)
             elif t == "session.status_idle":
-                print("\n\n[swarm finished]")
+                print(f"\n\n{clock()}  {BOLD}swarm finished{RESET}")
                 break
 
     OUTPUT_DIR.mkdir(exist_ok=True)
@@ -121,17 +141,20 @@ def main() -> None:
 
     # Pull every file the agents produced in the container
     print("\nDownloading deliverables from the session container...")
-    files = client.beta.files.list(
-        scope_id=session.id,
-        betas=["managed-agents-2026-04-01"],
-    )
     file_count = 0
-    for f in files.data:
-        out_path = OUTPUT_DIR / f.filename
-        print(f"  {f.filename}  ->  {out_path}")
-        content = client.beta.files.download(f.id)
-        content.write_to_file(str(out_path))
-        file_count += 1
+    try:
+        files = client.beta.files.list(
+            scope_id=session.id,
+            betas=["managed-agents-2026-04-01"],
+        )
+        for f in files.data:
+            out_path = OUTPUT_DIR / f.filename
+            print(f"  {f.filename}  ->  {out_path}")
+            content = client.beta.files.download(f.id)
+            content.write_to_file(str(out_path))
+            file_count += 1
+    except Exception as exc:  # demo must not crash after the swarm finished
+        print(f"  (could not download files: {exc})")
 
     if file_count == 0:
         print("  (no files found — agents may have produced text-only output)")

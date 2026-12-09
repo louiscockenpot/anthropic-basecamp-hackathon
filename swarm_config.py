@@ -35,3 +35,14 @@ except ImportError:
         "activities": {"name": "Activities Specialist", "system": "You find activities from several sources, with sections for adults, children and local tourist traps. Answer in ~200 words."},
         "dining": {"name": "Dining Specialist", "system": "You recommend restaurants by budget and meal, with dietary constraints. Answer in ~200 words."},
     }
+
+# Used by run_deal_desk.py only while synthetic-data/demande-voyage.md is missing.
+SAMPLE_REQUEST = """\
+Demande de voyage (exemple provisoire)
+- Voyageurs : 2 adultes, 2 enfants (6 et 9 ans)
+- Depart : Paris, le 18 avril 2027 ; retour le 22 avril 2027 (5 jours)
+- Destination : Barcelone
+- Budget total : 3 000 EUR hors vols
+- Gouts : architecture (Gaudi), plage, musees d'art moderne pour les adultes, activites ludiques pour les enfants
+- Contraintes : un enfant allergique aux fruits a coque, pas de voiture, hotel avec chambre familiale
+"""
