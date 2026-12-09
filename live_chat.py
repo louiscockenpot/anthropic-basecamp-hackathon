@@ -14,6 +14,7 @@ Then open http://localhost:8765
 import html
 import json
 import os
+import re
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -30,6 +31,8 @@ try:
     import markdown as _md
 
     def render(text: str) -> str:
+        # Python-Markdown needs a blank line before a list; the agents often omit it.
+        text = re.sub(r"(?m)^(?!\s*$)(?!\s*(?:[-*] |\d+\. ))(.*)\n(?=\s*(?:[-*] |\d+\. ))", r"\1\n\n", text)
         return _md.markdown(text, extensions=["tables", "fenced_code"])
 except ImportError:
     def render(text: str) -> str:
